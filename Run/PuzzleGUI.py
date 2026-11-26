@@ -1,7 +1,9 @@
 import asyncio
+import importlib.util
 import inspect
 import logging
 import os
+import subprocess
 import sys
 import threading
 import time
@@ -111,6 +113,9 @@ class PuzzleGUI:
         )
         self.run_btn.pack(side="left", padx=10)
 
+        self.test_btn = tk.Button(action_frame, text="Run Tests", command=self.start_tests)
+        self.test_btn.pack(side="left", padx=10)
+
         tk.Button(action_frame, text="Clear Log", command=self.clear_log).pack(side="left", padx=10)
 
         # Log Area
@@ -150,6 +155,48 @@ class PuzzleGUI:
     def clear_log(self):
         self.log_area.configure(state="normal")
         self.log_area.delete(1.0, tk.END)
+        self.log_area.configure(state="disabled")
+
+    def start_tests(self):
+        if getattr(sys, "frozen", False):
+            messagebox.showinfo("Tests unavailable", "Run the tests from the project source environment.")
+            return
+
+        if importlib.util.find_spec("pytest") is None:
+            self._append_test_output(
+                "pytest is not installed. Run `uv sync --extra test` or `python -m pip install -e '.[test]'` to enable tests.\n"
+            )
+            return
+
+        self.test_btn.config(state="disabled", text="Running Tests...")
+        threading.Thread(target=self.run_tests, daemon=True).start()
+
+    def run_tests(self):
+        self.root.after(0, self._append_test_output, "Starting tests...\n")
+        try:
+            process = subprocess.Popen(
+                [sys.executable, "-m", "pytest", "-v", "--ignore-glob=*long_test.py"],
+                cwd=parent_dir,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                bufsize=1,
+            )
+            if process.stdout:
+                for line in process.stdout:
+                    self.root.after(0, self._append_test_output, line)
+            return_code = process.wait()
+            result = "passed" if return_code == 0 else f"failed (exit code {return_code})"
+            self.root.after(0, self._append_test_output, f"Tests {result}.\n")
+        except Exception as error:
+            self.root.after(0, self._append_test_output, f"Unable to run tests: {error}\n")
+        finally:
+            self.root.after(0, lambda: self.test_btn.config(state="normal", text="Run Tests"))
+
+    def _append_test_output(self, text):
+        self.log_area.configure(state="normal")
+        self.log_area.insert("end", text)
+        self.log_area.see("end")
         self.log_area.configure(state="disabled")
 
     @staticmethod
