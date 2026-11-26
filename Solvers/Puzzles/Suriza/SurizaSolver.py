@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 from ortools.sat.python import cp_model
 
 from Solvers.Board.Direction import Direction
@@ -29,45 +31,30 @@ class SurizaSolver(GameSolver):
         if not self._model.proto.constraints:
             self._init_solver()
 
-        solution, _ = self._ensure_all_islands_connected()
+        status = self._solver.solve(self._model)
+        if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            return IslandGrid.empty()
+
+        solution = self._extract_solution()
+        self._previous_solution = solution
         return solution
 
-    def _ensure_all_islands_connected(self) -> tuple[IslandGrid, int]:
-        proposition_count = 0
-        status = self._solver.solve(self._model)
-        while status == cp_model.OPTIMAL or status == cp_model.FEASIBLE:
-            proposition_count += 1
-            for position, direction_bridges in self._island_bridges.items():
-                for direction, bridges in direction_bridges.items():
-                    if position.after(direction) not in self._island_bridges:
-                        continue
-                    bridges_number = self._solver.value(bridges)
-                    if bridges_number > 0:
-                        self._island_grid[position].set_bridge_to_position(self._island_grid[position].direction_position_bridges[direction][0], bridges_number)
-                    elif position in self._island_grid and direction in self._island_grid[position].direction_position_bridges:
-                        self._island_grid[position].direction_position_bridges.pop(direction)
-                self._island_grid[position].set_bridges_count_according_to_directions_bridges()
-
-            connected_positions = self._island_grid.get_connected_positions(exclude_without_bridge=True)
-            if len(connected_positions) == 1:
-                self._previous_solution = self._island_grid
-                return self._island_grid, proposition_count
-
-            for positions in connected_positions:
-                not_all_equal = []
-                for position in positions:
-                    for direction, (_, value) in self._island_grid[position].direction_position_bridges.items():
-                        different = self._model.new_bool_var(f"diff{position}_{direction}")
-                        self._model.add(self._island_bridges[position][direction] != value).only_enforce_if(different)
-                        self._model.add(self._island_bridges[position][direction] == value).only_enforce_if(different.negated())
-                        not_all_equal.append(different)
-
-                self._model.add_bool_or(not_all_equal)
-
-            self._init_island_grid()
-            status = self._solver.solve(self._model)
-
-        return IslandGrid.empty(), proposition_count
+    def _extract_solution(self) -> IslandGrid:
+        solution = deepcopy(self._island_grid)
+        for position, direction_bridges in self._island_bridges.items():
+            island = solution[position]
+            for direction, bridges in direction_bridges.items():
+                if position.after(direction) not in self._island_bridges:
+                    continue
+                bridges_number = self._solver.value(bridges)
+                if bridges_number > 0:
+                    island.set_bridge_to_position(
+                        island.direction_position_bridges[direction][0], bridges_number
+                    )
+                else:
+                    island.direction_position_bridges.pop(direction, None)
+            island.set_bridges_count_according_to_directions_bridges()
+        return solution
 
     def get_other_solution(self) -> IslandGrid:
         if self._previous_solution is None:
@@ -86,7 +73,6 @@ class SurizaSolver(GameSolver):
 
         self._model.add_bool_or(not_all_equal)
         self._model.minimize(sum(weighted_differences))
-        self._init_island_grid()
         return self.get_solution()
 
     def _add_constraints(self):
@@ -94,6 +80,7 @@ class SurizaSolver(GameSolver):
         self._add_opposite_bridges_constraints()
         self._add_bridges_sum_constraints()
         self._add_numbers_constraints()
+        self._add_circuit_constraint()
 
     def _add_initial_constraints(self):
         for col in range(self._island_grid.columns_number):
@@ -131,3 +118,30 @@ class SurizaSolver(GameSolver):
             down_right_corner = self._island_bridges[position.down_right][Direction.up()]
             up_right_corner = self._island_bridges[position.right][Direction.left()]
             self._model.add(up_left_corner + down_left_corner + down_right_corner + up_right_corner == number)
+
+    def _add_circuit_constraint(self):
+        columns = self._island_grid.columns_number
+        arcs = []
+        for position, direction_bridges in self._island_bridges.items():
+            u = position.r * columns + position.c
+            topology = self._island_grid[position].direction_position_bridges
+            for direction in (Direction.right(), Direction.down()):
+                if direction not in topology:
+                    continue
+                neighbour = topology[direction][0]
+                v = neighbour.r * columns + neighbour.c
+                bridge = direction_bridges[direction]
+                arc_uv = self._model.new_bool_var(f"arc_{u}_{v}")
+                arc_vu = self._model.new_bool_var(f"arc_{v}_{u}")
+                self._model.add(arc_uv + arc_vu == bridge)
+                arcs.append((u, v, arc_uv))
+                arcs.append((v, u, arc_vu))
+
+            bridge_sum = sum(direction_bridges.values())
+            inactive = self._model.new_bool_var(f"inactive_{u}")
+            self._model.add(bridge_sum == 0).only_enforce_if(inactive)
+            self._model.add(bridge_sum == 2).only_enforce_if(inactive.Not())
+            arcs.append((u, u, inactive))
+
+        if arcs:
+            self._model.add_circuit(arcs)
