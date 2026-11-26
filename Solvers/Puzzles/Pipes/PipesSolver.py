@@ -1,12 +1,12 @@
 from ortools.sat.python import cp_model
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.GridBase import GridBase
-from PuzzleSolver.Board.Pipe import Pipe
-from PuzzleSolver.Board.PipesGrid import PipesGrid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
-from PuzzleSolver.Board.PipeShapeTransition import PipeShapeTransition
+from Solvers.Board.Direction import Direction
+from Solvers.Board.GridBase import GridBase
+from Solvers.Board.Pipe import Pipe
+from Solvers.Board.PipesGrid import PipesGrid
+from Solvers.Board.Position import Position
+from Solvers.Puzzles.GameSolver import GameSolver
+from Solvers.Board.PipeShapeTransition import PipeShapeTransition
 
 
 class PipesSolver(GameSolver):

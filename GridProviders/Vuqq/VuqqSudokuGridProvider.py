@@ -1,6 +1,6 @@
 from rebrowser_playwright.async_api import BrowserContext
 
-from PuzzleSolver.Board.Grid import Grid
+from Solvers.Board.Grid import Grid
 from GridProviders.Vuqq.Base.VuqqGridProvider import VuqqGridProvider
 
 

@@ -1,6 +1,6 @@
 ﻿import unittest
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Island.IslandSolver import IslandSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Island.IslandSolver import IslandSolver
 
 _ = IslandSolver.cell_empty
 c = IslandSolver.clue

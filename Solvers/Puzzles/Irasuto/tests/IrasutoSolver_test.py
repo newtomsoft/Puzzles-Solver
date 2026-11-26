@@ -1,6 +1,6 @@
 ﻿import unittest
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Irasuto.IrasutoSolver import IrasutoSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Irasuto.IrasutoSolver import IrasutoSolver
 
 _ = None
 w = 'w'

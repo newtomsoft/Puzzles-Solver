@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Detour.DetourSolver import DetourSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Detour.DetourSolver import DetourSolver
 
 # region
 _ = DetourSolver.cell_empty

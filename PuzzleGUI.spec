@@ -111,7 +111,7 @@ exe = EXE(
     splash,
     [],
     exclude_binaries=True,
-    name='PuzzleSolver',
+    name='Solvers',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -134,5 +134,5 @@ coll = COLLECT(
     strip=False,
     upx=True,
     upx_exclude=[],
-    name='PuzzleSolver',
+    name='Solvers',
 )

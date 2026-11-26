@@ -1,8 +1,8 @@
 from rebrowser_playwright.async_api import BrowserContext
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Pipe import Pipe
-from PuzzleSolver.Board.PipesGrid import PipesGrid
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Pipe import Pipe
+from Solvers.Board.PipesGrid import PipesGrid
 from GridProviders.Vuqq.Base.VuqqGridProvider import VuqqGridProvider
 
 

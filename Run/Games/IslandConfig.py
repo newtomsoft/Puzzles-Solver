@@ -1,4 +1,4 @@
-﻿from PuzzleSolver.Puzzles.Island.IslandSolver import IslandSolver
+﻿from Solvers.Puzzles.Island.IslandSolver import IslandSolver
 from GridPlayers.GridPuzzle.GridPuzzleIslandPlayer import GridPuzzleIslandPlayer
 from GridProviders.GridPuzzle.GridPuzzleIslandGridProvider import GridPuzzleIslandGridProvider
 from Run.GameRegistry import GameRegistry

@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Tents.TentsSolver import TentsSolver
+from Solvers.Puzzles.Tents.TentsSolver import TentsSolver
 from GridPlayers.GridPuzzle.GridPuzzleTentsPlayer import GridPuzzleTentsPlayer
 from GridPlayers.PuzzleBaron.PuzzleBaronCampsitesGridPlayer import PuzzleBaronCampsitesPlayer
 from GridPlayers.PuzzlesMobile.PuzzleTentsPlayer import PuzzleTentsPlayer

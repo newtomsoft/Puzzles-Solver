@@ -1,7 +1,7 @@
 ﻿import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Factorism.FactorismSolver import FactorismSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Factorism.FactorismSolver import FactorismSolver
 
 _ = FactorismSolver.cell_empty
 

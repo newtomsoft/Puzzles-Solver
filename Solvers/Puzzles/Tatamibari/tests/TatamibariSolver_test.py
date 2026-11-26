@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Tatamibari.TatamibariSolver import TatamibariSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Tatamibari.TatamibariSolver import TatamibariSolver
 
 _ = '.'
 M = '-'

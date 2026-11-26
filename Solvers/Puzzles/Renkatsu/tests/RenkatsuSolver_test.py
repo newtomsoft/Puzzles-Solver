@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase, skip
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Renkatsu.RenkatsuSolver import RenkatsuSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Renkatsu.RenkatsuSolver import RenkatsuSolver
 
 _ = 0
 

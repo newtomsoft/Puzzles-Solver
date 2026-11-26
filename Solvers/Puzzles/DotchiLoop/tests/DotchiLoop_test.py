@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.DotchiLoop.DotchiLoopSolver import DotchiLoopSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.DotchiLoop.DotchiLoopSolver import DotchiLoopSolver
 
 _ = 0
 B = 1

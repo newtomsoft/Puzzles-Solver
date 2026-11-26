@@ -1,9 +1,9 @@
 ﻿from unittest import TestCase
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Pipe import Pipe
-from PuzzleSolver.Board.PipesGrid import PipesGrid
-from PuzzleSolver.Board.Position import Position
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Pipe import Pipe
+from Solvers.Board.PipesGrid import PipesGrid
+from Solvers.Board.Position import Position
 
 
 class PipesGridTest(TestCase):

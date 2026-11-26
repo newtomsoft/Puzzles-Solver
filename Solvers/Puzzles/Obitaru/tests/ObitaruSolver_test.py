@@ -1,7 +1,7 @@
 ﻿import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Obitaru.ObitaruSolver import ObitaruSolver, ObitaruCell
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Obitaru.ObitaruSolver import ObitaruSolver, ObitaruCell
 
 _ = None
 W = ObitaruSolver.white

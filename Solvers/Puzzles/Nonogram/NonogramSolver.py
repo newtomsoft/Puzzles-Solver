@@ -1,6 +1,6 @@
 from ortools.sat.python.cp_model import CpModel, OPTIMAL, FEASIBLE
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.GameSolver import GameSolver
 
 class NonogramSolver(GameSolver):
     def __init__(self, numbers_by_top_left: dict[str, list[list[int]]]):

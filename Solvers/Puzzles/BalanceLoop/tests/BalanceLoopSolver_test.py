@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.BalanceLoop.BalanceLoopSolver import BalanceLoopSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.BalanceLoop.BalanceLoopSolver import BalanceLoopSolver
 
 # region
 __ = BalanceLoopSolver.cell_empty

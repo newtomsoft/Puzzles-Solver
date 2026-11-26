@@ -1,8 +1,8 @@
 from ortools.sat.python import cp_model
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.LinearPathGrid import LinearPathGrid
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.LinearPathGrid import LinearPathGrid
+from Solvers.Puzzles.GameSolver import GameSolver
 
 
 class ZipSolver(GameSolver):

@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Yakazu.YakazuSolver import YakazuSolver
+from Solvers.Puzzles.Yakazu.YakazuSolver import YakazuSolver
 from GridPlayers.GridPuzzle.GridPuzzleYakuzuPlayer import GridPuzzleYakazuPlayer
 from GridProviders.GridPuzzle.GridPuzzleYakuzuGridProvider import GridPuzzleYakazuGridProvider
 from Run.GameRegistry import GameRegistry

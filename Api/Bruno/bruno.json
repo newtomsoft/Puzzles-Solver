@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "name": "PuzzleSolver",
+  "name": "Solvers",
   "type": "collection",
   "ignore": [
     "node_modules",

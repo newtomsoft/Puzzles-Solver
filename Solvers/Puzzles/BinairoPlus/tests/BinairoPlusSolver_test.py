@@ -1,9 +1,9 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Puzzles.BinairoPlus.BinairoPlusSolver import BinairoPlusSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
+from Solvers.Puzzles.BinairoPlus.BinairoPlusSolver import BinairoPlusSolver
 
 _ = -1
 

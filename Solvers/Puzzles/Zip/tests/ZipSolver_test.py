@@ -1,8 +1,8 @@
 ﻿from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Puzzles.Zip.ZipSolver import ZipSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
+from Solvers.Puzzles.Zip.ZipSolver import ZipSolver
 
 _ = 0
 a = 10

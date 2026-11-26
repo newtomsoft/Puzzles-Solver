@@ -1,4 +1,4 @@
-from PuzzleSolver.Board.Pipe import Pipe
+from Solvers.Board.Pipe import Pipe
 
 
 class PipeShapeTransition:

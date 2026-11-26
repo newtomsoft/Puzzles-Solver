@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Marutaringu.MarutaringuSolver import MarutaringuSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Marutaringu.MarutaringuSolver import MarutaringuSolver
 
 _ = 0
 

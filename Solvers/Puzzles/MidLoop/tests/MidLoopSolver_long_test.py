@@ -1,9 +1,9 @@
 import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.IslandsGrid import IslandGrid
-from PuzzleSolver.Puzzles.MidLoop.MidLoopSolver import MidLoopSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.IslandsGrid import IslandGrid
+from Solvers.Puzzles.MidLoop.MidLoopSolver import MidLoopSolver
 
 _ = 0
 

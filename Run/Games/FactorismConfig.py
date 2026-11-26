@@ -1,4 +1,4 @@
-﻿from PuzzleSolver.Puzzles.Factorism.FactorismSolver import FactorismSolver
+﻿from Solvers.Puzzles.Factorism.FactorismSolver import FactorismSolver
 from GridPlayers.GridPuzzle.GridPuzzleFactorismPlayer import GridPuzzleFactorismPlayer
 from GridProviders.GridPuzzle.GridPuzzleFactorismGridProvider import GridPuzzleFactorismGridProvider
 from Run.GameRegistry import GameRegistry

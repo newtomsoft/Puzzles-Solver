@@ -1,7 +1,7 @@
 ﻿from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.NumberLink.NumberLinkSolver import NumberLinkSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.NumberLink.NumberLinkSolver import NumberLinkSolver
 
 _ = -1
 

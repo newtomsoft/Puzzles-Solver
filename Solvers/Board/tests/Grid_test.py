@@ -3,8 +3,8 @@ from unittest import TestCase
 
 from bitarray import bitarray
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
 from Utils.colors import (
     console_back_ground_colors,
     console_police_colors,

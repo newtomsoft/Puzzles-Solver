@@ -1,8 +1,8 @@
 ﻿import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.RegionsGrid import RegionsGrid
-from PuzzleSolver.Puzzles.Araf.ArafSolver import ArafSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.RegionsGrid import RegionsGrid
+from Solvers.Puzzles.Araf.ArafSolver import ArafSolver
 
 _ = ArafSolver.cell_empty
 

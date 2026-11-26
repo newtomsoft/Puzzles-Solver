@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.DosunFuwari.DosunFuwariSolver import DosunFuwariSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.DosunFuwari.DosunFuwariSolver import DosunFuwariSolver
 
 _ = DosunFuwariSolver.cell_empty
 B = DosunFuwariSolver.black

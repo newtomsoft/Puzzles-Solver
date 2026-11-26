@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.KakuteruAnpu.KakuteruAnpuSolver import KakuteruAnpuSolver
+from Solvers.Puzzles.KakuteruAnpu.KakuteruAnpuSolver import KakuteruAnpuSolver
 from GridPlayers.GridPuzzle.GridPuzzleKakuteruAnpuPlayer import GridPuzzleKakuteruAnpuPlayer
 from GridProviders.GridPuzzle.GridPuzzleKakuteruAnpuGridProvider import GridPuzzleKakuteruAnpuGridProvider
 from Run.GameRegistry import GameRegistry

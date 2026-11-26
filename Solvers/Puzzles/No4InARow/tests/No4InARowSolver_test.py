@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.No4InARow.No4InARowSolver import No4InARowSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.No4InARow.No4InARowSolver import No4InARowSolver
 
 _ = -1
 

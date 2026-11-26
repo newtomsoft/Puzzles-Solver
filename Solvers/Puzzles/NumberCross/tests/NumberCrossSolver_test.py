@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.NumberCross.NumberCrossSolver import NumberCrossSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.NumberCross.NumberCrossSolver import NumberCrossSolver
 
 _ = NumberCrossSolver.cell_empty
 B = NumberCrossSolver.black_value

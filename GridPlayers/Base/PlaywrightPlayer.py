@@ -8,8 +8,8 @@ from typing import Protocol
 from moviepy import VideoFileClip
 from rebrowser_playwright.async_api import BrowserContext, ElementHandle, Mouse, Page, Video
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
 from GridPlayers.Base.GridPlayer import GridPlayer
 
 

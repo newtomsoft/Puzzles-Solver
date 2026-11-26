@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Gappy.GappySolver import GappySolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Gappy.GappySolver import GappySolver
 
 _ = 0
 X = 1

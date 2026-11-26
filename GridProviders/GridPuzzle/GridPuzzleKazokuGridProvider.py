@@ -1,11 +1,11 @@
 ﻿import re
 from rebrowser_playwright.async_api import BrowserContext
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Board.RegionsGrid import RegionsGrid
-from PuzzleSolver.Puzzles.Kazoku.KazokuSolver import KazokuSolver
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
+from Solvers.Board.RegionsGrid import RegionsGrid
+from Solvers.Puzzles.Kazoku.KazokuSolver import KazokuSolver
 from GridProviders.GridPuzzle.Base.GridPuzzleCanvasProvider import GridPuzzleGridCanvasProvider
 from GridProviders.PlaywrightGridProvider import PlaywrightGridProvider
 

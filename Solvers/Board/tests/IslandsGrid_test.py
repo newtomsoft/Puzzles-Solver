@@ -1,8 +1,8 @@
 ﻿from unittest import TestCase
 
-from PuzzleSolver.Board.Island import Island
-from PuzzleSolver.Board.IslandsGrid import IslandGrid
-from PuzzleSolver.Board.Position import Position
+from Solvers.Board.Island import Island
+from Solvers.Board.IslandsGrid import IslandGrid
+from Solvers.Board.Position import Position
 
 
 class IslandsGridTest(TestCase):

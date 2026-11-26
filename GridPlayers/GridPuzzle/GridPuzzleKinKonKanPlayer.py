@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.KinKonKan.KinKonKanSolver import KinKonKanSolver
+from Solvers.Puzzles.KinKonKan.KinKonKanSolver import KinKonKanSolver
 from GridPlayers.Base.PlaywrightPlayer import PlaywrightPlayer
 
 

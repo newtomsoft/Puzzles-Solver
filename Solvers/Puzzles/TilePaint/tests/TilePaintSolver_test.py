@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.TilePaint.TilePaintSolver import TilePaintSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.TilePaint.TilePaintSolver import TilePaintSolver
 
 
 class TilePaintSolverTests(TestCase):

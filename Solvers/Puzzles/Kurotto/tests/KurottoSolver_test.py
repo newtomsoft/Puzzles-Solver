@@ -1,6 +1,6 @@
 ﻿import unittest
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Kurotto.KurottoSolver import KurottoSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Kurotto.KurottoSolver import KurottoSolver
 
 U = KurottoSolver.cell_unknown
 _ = KurottoSolver.cell_empty

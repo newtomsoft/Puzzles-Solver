@@ -1,8 +1,8 @@
 from collections import deque
 from typing import Tuple
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
 from GridProviders.PlaywrightGridProvider import PlaywrightGridProvider
 
 

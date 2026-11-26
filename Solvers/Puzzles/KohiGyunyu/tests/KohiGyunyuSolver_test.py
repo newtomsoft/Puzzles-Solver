@@ -1,7 +1,7 @@
 ﻿import unittest
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Island import Island
-from PuzzleSolver.Puzzles.KohiGyunyu.KohiGyunyuSolver import KohiGyunyuSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Island import Island
+from Solvers.Puzzles.KohiGyunyu.KohiGyunyuSolver import KohiGyunyuSolver
 
 W = KohiGyunyuSolver.MILK
 B = KohiGyunyuSolver.COFFEE

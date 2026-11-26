@@ -1,9 +1,9 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.IslandsGrid import IslandGrid
-from PuzzleSolver.Puzzles.CountryRoad.CountryRoadSolver import CountryRoadSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.IslandsGrid import IslandGrid
+from Solvers.Puzzles.CountryRoad.CountryRoadSolver import CountryRoadSolver
 
 _ = CountryRoadSolver.cell_empty
 x = CountryRoadSolver.cell_outside

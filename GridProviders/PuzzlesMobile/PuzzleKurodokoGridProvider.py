@@ -1,8 +1,8 @@
 from bs4 import BeautifulSoup
 from rebrowser_playwright.async_api import BrowserContext
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Kurodoko.KurodokoSolver import KurodokoSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Kurodoko.KurodokoSolver import KurodokoSolver
 from GridProviders.PlaywrightGridProvider import PlaywrightGridProvider
 from GridProviders.PuzzlesMobile.Base.PuzzlesMobileGridProvider import PuzzlesMobileGridProvider
 

@@ -1,7 +1,7 @@
 import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Slant.SlantSolver import SlantSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Slant.SlantSolver import SlantSolver
 
 _ = SlantSolver.cell_empty
 

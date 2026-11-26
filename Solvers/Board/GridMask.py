@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
+from Solvers.Puzzles.GameSolver import GameSolver
 
 
 def outside_from_grid(grid: Grid | None) -> frozenset[tuple[int, int]]:

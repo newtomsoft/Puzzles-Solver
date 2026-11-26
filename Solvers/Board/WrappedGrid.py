@@ -4,9 +4,9 @@ from typing import Tuple, FrozenSet, Dict, List, TypeVar, Set, Generic, Iterable
 
 from bitarray import bitarray
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.GridBase import GridBase
-from PuzzleSolver.Board.Position import Position
+from Solvers.Board.Grid import Grid
+from Solvers.Board.GridBase import GridBase
+from Solvers.Board.Position import Position
 
 T = TypeVar('T')
 

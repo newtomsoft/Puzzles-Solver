@@ -1,8 +1,8 @@
 import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.FiveCells.FiveCellsSolver import FiveCellsSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.FiveCells.FiveCellsSolver import FiveCellsSolver
 
 _ = FiveCellsSolver.cell_empty
 X = FiveCellsSolver.cell_outside

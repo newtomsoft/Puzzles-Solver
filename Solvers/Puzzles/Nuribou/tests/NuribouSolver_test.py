@@ -1,6 +1,6 @@
 import unittest
-from PuzzleSolver.Puzzles.Nuribou.NuribouSolver import NuribouSolver
-from PuzzleSolver.Board.Grid import Grid
+from Solvers.Puzzles.Nuribou.NuribouSolver import NuribouSolver
+from Solvers.Board.Grid import Grid
 
 _ = NuribouSolver.cell_empty
 X = NuribouSolver.BLACK

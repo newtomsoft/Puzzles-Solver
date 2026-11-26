@@ -1,7 +1,7 @@
 ﻿import asyncio
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Position import Position
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Position import Position
 from GridPlayers.Base.PlaywrightPlayer import PlaywrightPlayer
 
 

@@ -1,4 +1,4 @@
-from PuzzleSolver.Board.LinearPathGrid import LinearPathGrid
+from Solvers.Board.LinearPathGrid import LinearPathGrid
 from GridPlayers.Base.PlaywrightPlayer import PlaywrightPlayer
 
 

@@ -1,8 +1,8 @@
 import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.IslandsGrid import IslandGrid
-from PuzzleSolver.Puzzles.Konarupu.KonarupuSolver import KonarupuSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.IslandsGrid import IslandGrid
+from Solvers.Puzzles.Konarupu.KonarupuSolver import KonarupuSolver
 
 _ = ''
 

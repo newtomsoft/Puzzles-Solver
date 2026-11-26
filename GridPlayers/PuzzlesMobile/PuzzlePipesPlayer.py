@@ -1,7 +1,7 @@
 ﻿import asyncio
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.PipeShapeTransition import PipeShapeTransition
+from Solvers.Board.Grid import Grid
+from Solvers.Board.PipeShapeTransition import PipeShapeTransition
 from GridPlayers.PuzzlesMobile.Base.PuzzlesMobilePlayer import PuzzlesMobilePlayer
 from GridPlayers.Base.PlayStatus import PlayStatus
 

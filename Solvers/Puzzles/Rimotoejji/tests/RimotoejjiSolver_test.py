@@ -1,10 +1,10 @@
 ﻿from unittest import TestCase
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.IslandsGrid import IslandGrid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Puzzles.Rimotoejji.RimotoejjiSolver import RimotoejjiSolver
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
+from Solvers.Board.IslandsGrid import IslandGrid
+from Solvers.Board.Position import Position
+from Solvers.Puzzles.Rimotoejji.RimotoejjiSolver import RimotoejjiSolver
 
 _ = ' '
 D = '↓'

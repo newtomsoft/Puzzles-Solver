@@ -1,6 +1,6 @@
 ﻿from unittest import TestCase
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Sutoreto.SutoretoSolver import SutoretoSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Sutoreto.SutoretoSolver import SutoretoSolver
 
 _ = 0
 x = True

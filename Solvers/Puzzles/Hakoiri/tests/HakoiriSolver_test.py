@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Hakoiri.HakoiriSolver import HakoiriSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Hakoiri.HakoiriSolver import HakoiriSolver
 
 _ = 0
 C = 1

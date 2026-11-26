@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Kemaru.KemaruSolver import KemaruSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Kemaru.KemaruSolver import KemaruSolver
 
 _ = 0
 

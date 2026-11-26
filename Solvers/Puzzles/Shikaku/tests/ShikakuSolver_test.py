@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Shikaku.ShikakuSolver import ShikakuSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Shikaku.ShikakuSolver import ShikakuSolver
 
 _ = -1
 

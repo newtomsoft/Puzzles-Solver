@@ -1,7 +1,7 @@
 import unittest
 from unittest import TestCase
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Usotatami.UsotatamiSolver import UsotatamiSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Usotatami.UsotatamiSolver import UsotatamiSolver
 
 _ = None
 

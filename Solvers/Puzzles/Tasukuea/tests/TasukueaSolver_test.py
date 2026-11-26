@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Tasukuea.TasukueaSolver import TasukueaSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Tasukuea.TasukueaSolver import TasukueaSolver
 
 _ = TasukueaSolver.cell_empty
 T = True

@@ -1,7 +1,7 @@
 import unittest
 import asyncio
 from rebrowser_playwright.async_api import async_playwright
-from PuzzleSolver.Board.Grid import Grid
+from Solvers.Board.Grid import Grid
 from GridProviders.GridPuzzle.GridPuzzleShimaguniGridProvider import GridPuzzleShimaguniGridProvider
 
 class ShimaguniLiveScrapTests(unittest.IsolatedAsyncioTestCase):

@@ -33,20 +33,20 @@ jobs:
 
       - name: Zip Executable
         run: |
-          powershell Compress-Archive -Path dist/PuzzleSolver -DestinationPath PuzzleSolver.zip
+          powershell Compress-Archive -Path dist/Solvers -DestinationPath Solvers.zip
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PuzzleSolver-Windows
-          path: PuzzleSolver.zip
+          name: Solvers-Windows
+          path: Solvers.zip
           retention-days: 5
 
       - name: Create Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: PuzzleSolver.zip
+          files: Solvers.zip
           generate_release_notes: true
           draft: false
           prerelease: false
@@ -83,20 +83,20 @@ jobs:
       - name: Zip Executable
         run: |
           cd dist
-          zip -r ../PuzzleSolver-Linux.zip PuzzleSolver
+          zip -r ../Solvers-Linux.zip Solvers
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PuzzleSolver-Linux
-          path: PuzzleSolver-Linux.zip
+          name: Solvers-Linux
+          path: Solvers-Linux.zip
           retention-days: 5
 
       - name: Create Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: PuzzleSolver-Linux.zip
+          files: Solvers-Linux.zip
           generate_release_notes: true
           draft: false
           prerelease: false

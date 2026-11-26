@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Ayeheya.AyeheyaSolver import AyeheyaSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Ayeheya.AyeheyaSolver import AyeheyaSolver
 
 _ = -1
 

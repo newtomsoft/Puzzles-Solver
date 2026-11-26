@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Herugolf.HerugolfSolver import HerugolfSolver
+from Solvers.Puzzles.Herugolf.HerugolfSolver import HerugolfSolver
 from GridPlayers.PuzzLink.PuzzLinkHerugolfPlayer import PuzzLinkHerugolfPlayer
 from GridProviders.PuzzLink.PuzzLinkHerugolfGridProvider import PuzzLinkHerugolfGridProvider
 from Run.GameRegistry import GameRegistry

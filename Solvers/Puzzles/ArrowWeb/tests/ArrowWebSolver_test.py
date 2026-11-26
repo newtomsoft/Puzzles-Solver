@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.ArrowWeb.ArrowWebSolver import ArrowWebSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.ArrowWeb.ArrowWebSolver import ArrowWebSolver
 
 
 class ArrowWebSolverTests(TestCase):

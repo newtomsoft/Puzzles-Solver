@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Sashikazune.SashikazuneSolver import SashikazuneSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Sashikazune.SashikazuneSolver import SashikazuneSolver
 
 _ = None
 

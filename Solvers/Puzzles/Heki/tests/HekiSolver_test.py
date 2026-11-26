@@ -1,8 +1,8 @@
 import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Heki.HekiSolver import HekiSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Heki.HekiSolver import HekiSolver
 
 _ = HekiSolver.cell_empty
 

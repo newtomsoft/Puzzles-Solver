@@ -1,2 +1,1 @@
-from PuzzleSolver.Board.PipeShapeTransition import PipeShapeTransition
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
+from Solvers.Puzzles.GameSolver import GameSolver

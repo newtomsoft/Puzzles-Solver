@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Arofuro.ArofuroSolver import ArofuroSolver
+from Solvers.Puzzles.Arofuro.ArofuroSolver import ArofuroSolver
 from GridPlayers.GridPuzzle.GridPuzzleArofuroPlayer import GridPuzzleArofuroPlayer
 from GridProviders.GridPuzzle.GridPuzzleArofuroGridProvider import GridPuzzleArofuroGridProvider
 from Run.GameRegistry import GameRegistry

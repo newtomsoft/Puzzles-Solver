@@ -1,8 +1,8 @@
 ﻿import math
 from unittest import TestCase
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Position import Position
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Position import Position
 
 
 class PositionTest(TestCase):

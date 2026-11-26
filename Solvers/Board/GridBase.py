@@ -5,9 +5,9 @@ from typing import Any, FrozenSet, Generator, Iterable, TypeVar
 import numpy as np
 from bitarray import bitarray
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Board.PipeShapeTransition import PipeShapeTransition
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Position import Position
+from Solvers.Board.PipeShapeTransition import PipeShapeTransition
 from Utils.colors import console_back_ground_colors, console_police_colors
 
 T = TypeVar('T')

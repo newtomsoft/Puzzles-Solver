@@ -1,6 +1,6 @@
 ﻿from typing import Any
 
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
+from Solvers.Puzzles.GameSolver import GameSolver
 from GridPlayers.Base.GridPlayer import GridPlayer
 from Run.GameRegistry import GameRegistry
 from Run.UrlPatternMatcher import UrlPatternMatcher

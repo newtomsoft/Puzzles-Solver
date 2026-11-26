@@ -1,7 +1,7 @@
 import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Fillomino.FillominoSolver import FillominoSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Fillomino.FillominoSolver import FillominoSolver
 
 _ = 0
 

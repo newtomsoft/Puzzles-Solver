@@ -1,1 +1,1 @@
-"""PuzzleSolver — core solver and board infrastructure."""
+"""Solvers — core solver and board infrastructure."""

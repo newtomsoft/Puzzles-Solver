@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Linesweeper.LinesweeperSolver import LinesweeperSolver
+from Solvers.Puzzles.Linesweeper.LinesweeperSolver import LinesweeperSolver
 from GridPlayers.GridPuzzle.GridPuzzleLinesweeperPlayer import GridPuzzleLinesweeperPlayer
 from GridProviders.GridPuzzle.GridPuzzleLinesweeperGridProvider import GridPuzzleLinesweeperGridProvider
 from Run.GameRegistry import GameRegistry

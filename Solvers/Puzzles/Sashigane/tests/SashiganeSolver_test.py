@@ -1,9 +1,9 @@
 import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Sashigane.SashiganeSolver import SashiganeSolver
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Sashigane.SashiganeSolver import SashiganeSolver
 
 _ = None
 U = Direction.up()

@@ -5,11 +5,11 @@ import time
 
 from tqdm import tqdm
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.LinearPathGrid import LinearPathGrid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Puzzles.NumberChain.NumberChainSolver import NumberChainSolver
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
+from Solvers.Board.LinearPathGrid import LinearPathGrid
+from Solvers.Board.Position import Position
+from Solvers.Puzzles.NumberChain.NumberChainSolver import NumberChainSolver
 
 
 class NumberChainGenerator:

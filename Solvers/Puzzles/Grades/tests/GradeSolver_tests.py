@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Grades.GradesSolver import GradesSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Grades.GradesSolver import GradesSolver
 
 _ = GradesSolver.no_value
 

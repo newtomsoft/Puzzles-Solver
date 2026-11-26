@@ -1,7 +1,7 @@
 ﻿from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Yajikabe.YajilkabeSolver import YajikabeSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Yajikabe.YajilkabeSolver import YajikabeSolver
 
 ____ = ''
 _ = 0

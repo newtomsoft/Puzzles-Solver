@@ -1,7 +1,7 @@
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Island import Island
-from PuzzleSolver.Board.Position import Position
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Island import Island
+from Solvers.Board.Position import Position
 
 
 class IslandGrid(Grid[Island]):

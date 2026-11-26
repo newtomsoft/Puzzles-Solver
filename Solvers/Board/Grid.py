@@ -4,11 +4,11 @@ from typing import Iterable, TypeVar
 
 from bitarray import bitarray
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.GridBase import GridBase
-from PuzzleSolver.Board.Island import Island
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Board.PipeShapeTransition import PipeShapeTransition
+from Solvers.Board.Direction import Direction
+from Solvers.Board.GridBase import GridBase
+from Solvers.Board.Island import Island
+from Solvers.Board.Position import Position
+from Solvers.Board.PipeShapeTransition import PipeShapeTransition
 from Utils.colors import console_back_ground_colors, console_police_colors
 
 T = TypeVar('T')

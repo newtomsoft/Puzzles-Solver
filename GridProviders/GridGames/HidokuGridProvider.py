@@ -4,7 +4,7 @@ from urllib.parse import parse_qs, urlparse
 
 from rebrowser_playwright.async_api import BrowserContext
 
-from PuzzleSolver.Board.Grid import Grid
+from Solvers.Board.Grid import Grid
 from GridProviders.PlaywrightGridProvider import PlaywrightGridProvider
 
 

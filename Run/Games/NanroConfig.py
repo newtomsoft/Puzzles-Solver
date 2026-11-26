@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Nanro.NanroSolver import NanroSolver
+from Solvers.Puzzles.Nanro.NanroSolver import NanroSolver
 from GridPlayers.GridPuzzle.GridPuzzleNanroPlayer import GridPuzzleNanroPlayer
 from GridProviders.GridPuzzle.GridPuzzleNanroGridProvider import GridPuzzleNanroGridProvider
 from Run.GameRegistry import GameRegistry

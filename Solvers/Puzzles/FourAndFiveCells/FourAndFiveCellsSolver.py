@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Foseruzu.SameSizeRegionsSolver import SameSizeRegionsSolver
+from Solvers.Puzzles.Foseruzu.SameSizeRegionsSolver import SameSizeRegionsSolver
 from .shapes import ALL_SHAPES, REGION_SIZE
 
 

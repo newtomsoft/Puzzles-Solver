@@ -1,6 +1,6 @@
 import unittest
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Kuroshuto.KuroshutoSolver import KuroshutoSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Kuroshuto.KuroshutoSolver import KuroshutoSolver
 
 _ = KuroshutoSolver.cell_empty
 B = KuroshutoSolver.BLACK

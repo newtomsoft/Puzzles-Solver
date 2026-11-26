@@ -1,6 +1,6 @@
 ﻿import asyncio
 
-from PuzzleSolver.Board.Grid import Grid
+from Solvers.Board.Grid import Grid
 from GridPlayers.PuzzlesMobile.Base.PuzzlesMobilePlayer import PuzzlesMobilePlayer
 from GridPlayers.Base.PlayStatus import PlayStatus
 

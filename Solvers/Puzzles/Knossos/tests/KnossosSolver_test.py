@@ -1,9 +1,9 @@
 import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.RegionsGrid import RegionsGrid
-from PuzzleSolver.Puzzles.Knossos.KnossosSolver import KnossosSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.RegionsGrid import RegionsGrid
+from Solvers.Puzzles.Knossos.KnossosSolver import KnossosSolver
 
 _ = KnossosSolver.cell_empty
 

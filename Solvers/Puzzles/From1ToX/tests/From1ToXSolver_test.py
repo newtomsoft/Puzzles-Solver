@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.From1ToX.From1ToXSolver import From1ToXSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.From1ToX.From1ToXSolver import From1ToXSolver
 
 _ = From1ToXSolver.cell_empty
 

@@ -1,9 +1,9 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Stitches.StitchesSolver import StitchesSolver
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Stitches.StitchesSolver import StitchesSolver
 
 
 class StitchesSolverTests(TestCase):

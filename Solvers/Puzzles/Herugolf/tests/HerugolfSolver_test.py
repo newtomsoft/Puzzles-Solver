@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Herugolf.HerugolfSolver import HerugolfSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Herugolf.HerugolfSolver import HerugolfSolver
 
 _ = HerugolfSolver.cell_empty
 W = HerugolfSolver.cell_water

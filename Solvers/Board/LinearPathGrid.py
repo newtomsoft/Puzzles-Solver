@@ -1,8 +1,8 @@
 ﻿import typing
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
+from Solvers.Board.Direction import Direction
 
 StartPathCellString = typing.Literal["S0", "S1", "S2", "S3",]
 EndPathCellString = typing.Literal["E0", "E1", "E2", "E3",]

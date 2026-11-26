@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.LookAir.LookAirSolver import LookAirSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.LookAir.LookAirSolver import LookAirSolver
 
 _ = -1
 

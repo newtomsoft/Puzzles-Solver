@@ -1,6 +1,6 @@
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Foseruzu.SameSizeRegionsSolver import SameSizeRegionsSolver
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Foseruzu.SameSizeRegionsSolver import SameSizeRegionsSolver
+from Solvers.Puzzles.GameSolver import GameSolver
 
 from .shapes import ALL_SHAPES, REGION_SIZE
 

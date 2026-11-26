@@ -1,8 +1,8 @@
 import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Hitori.HitoriSolver import HitoriSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Hitori.HitoriSolver import HitoriSolver
 
 _ = False
 

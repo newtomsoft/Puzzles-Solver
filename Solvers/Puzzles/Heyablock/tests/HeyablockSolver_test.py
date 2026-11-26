@@ -1,8 +1,8 @@
 import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Heyablock.HeyablockSolver import HeyablockSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Heyablock.HeyablockSolver import HeyablockSolver
 
 _ = None
 

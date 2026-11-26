@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Clouds.CloudsSolver import CloudsSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Clouds.CloudsSolver import CloudsSolver
 
 _ = 0
 

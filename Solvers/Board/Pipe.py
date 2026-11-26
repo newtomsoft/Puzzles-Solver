@@ -1,6 +1,6 @@
 ﻿import typing
 
-from PuzzleSolver.Board.Direction import Direction
+from Solvers.Board.Direction import Direction
 
 PipeString = typing.Literal[
     "L0", "L1", "L2", "L3",

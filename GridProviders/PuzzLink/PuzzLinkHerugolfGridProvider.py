@@ -1,5 +1,5 @@
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Herugolf.HerugolfSolver import HerugolfSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Herugolf.HerugolfSolver import HerugolfSolver
 from GridProviders.PlaywrightGridProvider import PlaywrightGridProvider
 
 

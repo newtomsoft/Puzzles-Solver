@@ -1,8 +1,8 @@
 import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.IslandsGrid import IslandGrid
-from PuzzleSolver.Puzzles.EverySecondTurn.EverySecondTurnSolver import EverySecondTurnSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.IslandsGrid import IslandGrid
+from Solvers.Puzzles.EverySecondTurn.EverySecondTurnSolver import EverySecondTurnSolver
 
 _ = '.'
 X = '*'

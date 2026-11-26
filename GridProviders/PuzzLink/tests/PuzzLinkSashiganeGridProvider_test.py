@@ -1,7 +1,7 @@
 import unittest
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
 from GridProviders.PuzzLink.PuzzLinkSashiganeGridProvider import PuzzLinkSashiganeGridProvider
 
 _ = None

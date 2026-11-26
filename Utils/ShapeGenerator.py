@@ -1,7 +1,7 @@
 ﻿import itertools
 from typing import Collection
 
-from PuzzleSolver.Board.Position import Position
+from Solvers.Board.Position import Position
 
 
 class ShapeGenerator:

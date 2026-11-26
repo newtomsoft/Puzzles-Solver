@@ -1,6 +1,6 @@
 import unittest
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Hiroimono.HiroimonoSolver import HiroimonoSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Hiroimono.HiroimonoSolver import HiroimonoSolver
 
 _ = None
 X = 'S'

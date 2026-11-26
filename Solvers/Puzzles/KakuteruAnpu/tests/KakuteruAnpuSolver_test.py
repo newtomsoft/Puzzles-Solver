@@ -1,9 +1,9 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Puzzles.KakuteruAnpu.KakuteruAnpuSolver import KakuteruAnpuSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
+from Solvers.Puzzles.KakuteruAnpu.KakuteruAnpuSolver import KakuteruAnpuSolver
 
 _ = None
 

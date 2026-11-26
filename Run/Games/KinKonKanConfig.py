@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.KinKonKan.KinKonKanSolver import KinKonKanSolver
+from Solvers.Puzzles.KinKonKan.KinKonKanSolver import KinKonKanSolver
 from GridPlayers.GridPuzzle.GridPuzzleKinKonKanPlayer import GridPuzzleKinKonKanPlayer
 from GridProviders.GridPuzzle.GridPuzzleKinKonKanGridProvider import GridPuzzleKinKonKanGridProvider
 from Run.GameRegistry import GameRegistry

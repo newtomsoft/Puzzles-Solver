@@ -1,8 +1,8 @@
 import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.YinYang.YinYangSolver import YinYangSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.YinYang.YinYangSolver import YinYangSolver
 
 _ = ''
 

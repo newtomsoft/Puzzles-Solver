@@ -1,8 +1,8 @@
 import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.GridMask import is_outside_region, outside_from_grid, resolve_outside
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.GridMask import is_outside_region, outside_from_grid, resolve_outside
+from Solvers.Puzzles.GameSolver import GameSolver
 
 
 class GridMaskTest(unittest.TestCase):
@@ -22,7 +22,7 @@ class GridMaskTest(unittest.TestCase):
 
     def test_is_outside_region(self):
         outside = frozenset({(0, 0)})
-        from PuzzleSolver.Board.Position import Position
+        from Solvers.Board.Position import Position
 
         self.assertTrue(is_outside_region([Position(0, 0)], outside))
         self.assertFalse(is_outside_region([Position(0, 0), Position(0, 1)], outside))

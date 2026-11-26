@@ -1,6 +1,6 @@
-﻿from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Puzzles.Heyawake.HeyawakeSolver import HeyawakeSolver
+﻿from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
+from Solvers.Puzzles.Heyawake.HeyawakeSolver import HeyawakeSolver
 
 
 class AyeheyaSolver(HeyawakeSolver):

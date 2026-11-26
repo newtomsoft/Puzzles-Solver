@@ -1,9 +1,9 @@
 ﻿from unittest import TestCase
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Island import Island
-from PuzzleSolver.Puzzles.RoundTrip.RoundTripSolver import RoundTripSolver
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Island import Island
+from Solvers.Puzzles.RoundTrip.RoundTripSolver import RoundTripSolver
 
 _ = RoundTripSolver.cell_empty
 

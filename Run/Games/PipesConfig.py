@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Pipes.PipesSolver import PipesSolver
+from Solvers.Puzzles.Pipes.PipesSolver import PipesSolver
 from GridPlayers.PuzzlesMobile.PuzzlePipesPlayer import PuzzlePipesPlayer
 from GridPlayers.Vuqq.VuqqNetwalkPlayer import VuqqNetwalkPlayer
 from GridProviders.PuzzlesMobile.PuzzlePipesGridProvider import PuzzlePipesGridProvider

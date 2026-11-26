@@ -1,9 +1,9 @@
 ﻿import unittest
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Island import Island
-from PuzzleSolver.Board.IslandsGrid import IslandGrid
-from PuzzleSolver.Puzzles.Mirukuti.MirukutiSolver import MirukutiSolver
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Island import Island
+from Solvers.Board.IslandsGrid import IslandGrid
+from Solvers.Puzzles.Mirukuti.MirukutiSolver import MirukutiSolver
 
 W = MirukutiSolver.MILK
 B = MirukutiSolver.COOKIE

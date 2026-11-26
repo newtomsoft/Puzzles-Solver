@@ -1,5 +1,5 @@
-﻿from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Mobiriti.MobiritiSolver import MobiritiSolver
+﻿from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Mobiriti.MobiritiSolver import MobiritiSolver
 from GridPlayers.Base.PlaywrightPlayer import PlaywrightPlayer
 
 

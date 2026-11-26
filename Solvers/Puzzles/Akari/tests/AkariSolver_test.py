@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Akari.AkariSolver import AkariSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Akari.AkariSolver import AkariSolver
 
 
 class AkariSolverTests(TestCase):

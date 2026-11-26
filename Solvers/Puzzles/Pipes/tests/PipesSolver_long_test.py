@@ -1,8 +1,8 @@
 import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Pipe import Pipe, PipeString
-from PuzzleSolver.Puzzles.Pipes.PipesSolver import PipesSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Pipe import Pipe, PipeString
+from Solvers.Puzzles.Pipes.PipesSolver import PipesSolver
 
 
 class PipesSolverLongTests(unittest.TestCase):

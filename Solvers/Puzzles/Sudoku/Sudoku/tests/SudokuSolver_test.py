@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Sudoku.Sudoku.SudokuSolver import SudokuSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Sudoku.Sudoku.SudokuSolver import SudokuSolver
 
 _ = -1
 

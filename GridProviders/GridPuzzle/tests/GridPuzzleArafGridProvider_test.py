@@ -1,8 +1,8 @@
 ﻿import unittest
 
-from PuzzleSolver.Board.Grid import Grid
+from Solvers.Board.Grid import Grid
 from GridProviders.GridPuzzle.GridPuzzleArafGridProvider import GridPuzzleArafGridProvider
-from PuzzleSolver.Puzzles.Araf.ArafSolver import ArafSolver
+from Solvers.Puzzles.Araf.ArafSolver import ArafSolver
 from GridProviders.GridPuzzle.tests.base_test import GridPuzzleProviderTestBase
 
 _ = ArafSolver.cell_empty

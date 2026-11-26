@@ -1,7 +1,7 @@
 import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Koburin.KoburinSolver import KoburinSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Koburin.KoburinSolver import KoburinSolver
 
 _ = -1
 

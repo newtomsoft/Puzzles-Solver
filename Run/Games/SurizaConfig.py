@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Suriza.SurizaSolver import SurizaSolver
+from Solvers.Puzzles.Suriza.SurizaSolver import SurizaSolver
 from GridPlayers.GridPuzzle.GridPuzzleSlitherlinkPlayer import GridPuzzleSlitherlinkPlayer
 from GridPlayers.PuzzlesMobile.PuzzleMasyuPlayer import PuzzleMasyuPlayer
 from GridProviders.GridPuzzle.GridPuzzleSlitherlinkGridProvider import GridPuzzleSlitherlinkGridProvider

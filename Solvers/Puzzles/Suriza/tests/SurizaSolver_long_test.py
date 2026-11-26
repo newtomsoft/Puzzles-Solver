@@ -1,6 +1,6 @@
 import unittest
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Suriza.SurizaSolver import SurizaSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Suriza.SurizaSolver import SurizaSolver
 
 _ = ' '
 

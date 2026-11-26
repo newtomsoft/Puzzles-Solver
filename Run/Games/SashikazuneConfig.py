@@ -1,4 +1,4 @@
-﻿from PuzzleSolver.Puzzles.Sashikazune.SashikazuneSolver import SashikazuneSolver
+﻿from Solvers.Puzzles.Sashikazune.SashikazuneSolver import SashikazuneSolver
 from GridProviders.GridPuzzle.GridPuzzleSashikazuneGridProvider import GridPuzzleSashikazuneGridProvider
 from GridPlayers.GridPuzzle.GridPuzzleSashikazunePlayer import GridPuzzleSashikazunePlayer
 from Run.GameRegistry import GameRegistry

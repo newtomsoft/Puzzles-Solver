@@ -1,7 +1,7 @@
 import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Kurodoko.KurodokoSolver import KurodokoSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Kurodoko.KurodokoSolver import KurodokoSolver
 
 _ = KurodokoSolver.cell_empty
 

@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Thermometers.ThermometersSolver import ThermometersSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Thermometers.ThermometersSolver import ThermometersSolver
 
 
 class ThermometersSolverTests(TestCase):

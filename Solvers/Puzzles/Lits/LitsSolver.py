@@ -3,12 +3,12 @@ from typing import Iterable
 
 from ortools.sat.python import cp_model
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
-from PuzzleSolver.Puzzles.Lits.LitsGridBuilder import LitsGridBuilder
-from PuzzleSolver.Puzzles.Lits.LitsType import LitsType
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
+from Solvers.Puzzles.GameSolver import GameSolver
+from Solvers.Puzzles.Lits.LitsGridBuilder import LitsGridBuilder
+from Solvers.Puzzles.Lits.LitsType import LitsType
 
 
 class LitsSolver(GameSolver):

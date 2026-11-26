@@ -1,6 +1,6 @@
 ﻿import unittest
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Mathrax.MathraxSolver import MathraxSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Mathrax.MathraxSolver import MathraxSolver
 
 _ = 0
 

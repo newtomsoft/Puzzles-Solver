@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Trilogy.TrilogySolver import TrilogySolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Trilogy.TrilogySolver import TrilogySolver
 
 _ = 0
 C = 1

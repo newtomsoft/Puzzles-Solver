@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Creek.CreekSolver import CreekSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Creek.CreekSolver import CreekSolver
 
 _ = -1
 x = 0

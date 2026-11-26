@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.StarsAndArrows.StarsAndArrowsSolver import StarsAndArrowsSolver
+from Solvers.Puzzles.StarsAndArrows.StarsAndArrowsSolver import StarsAndArrowsSolver
 from GridPlayers.GridPuzzle.GridPuzzleStarsAndArrowsPlayer import GridPuzzleStarsAndArrowsPlayer
 from GridProviders.GridPuzzle.GridPuzzleStarsAndArrowsGridProvider import GridPuzzleStarsAndArrowsGridProvider
 from Run.GameRegistry import GameRegistry

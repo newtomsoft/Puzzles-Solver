@@ -1,9 +1,9 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.BorderBlock.BorderBlockSolver import BorderBlockSolver
-from PuzzleSolver.Puzzles.utils import positions
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.BorderBlock.BorderBlockSolver import BorderBlockSolver
+from Solvers.Puzzles.utils import positions
 
 # region constant
 _ = BorderBlockSolver.cell_empty

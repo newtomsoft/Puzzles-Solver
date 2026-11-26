@@ -1,8 +1,8 @@
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Board.RegionsGrid import RegionsGrid
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
+from Solvers.Board.RegionsGrid import RegionsGrid
+from Solvers.Puzzles.GameSolver import GameSolver
 from ortools.sat.python import cp_model
 
 

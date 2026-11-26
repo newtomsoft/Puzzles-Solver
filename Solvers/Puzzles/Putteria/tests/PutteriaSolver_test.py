@@ -1,7 +1,7 @@
 import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Putteria.PutteriaSolver import PutteriaSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Putteria.PutteriaSolver import PutteriaSolver
 
 _ = PutteriaSolver.cell_empty
 x = PutteriaSolver.cross

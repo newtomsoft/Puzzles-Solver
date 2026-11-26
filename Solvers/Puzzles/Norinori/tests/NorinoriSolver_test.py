@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Norinori.NorinoriSolver import NorinoriSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Norinori.NorinoriSolver import NorinoriSolver
 
 
 class NorinoriSolverTests(TestCase):

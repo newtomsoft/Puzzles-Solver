@@ -3,10 +3,10 @@
 from bs4 import BeautifulSoup
 from bs4.element import AttributeValueList
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Board.RegionsGrid import RegionsGrid
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
+from Solvers.Board.RegionsGrid import RegionsGrid
 from GridProviders.PuzzlesMobile.Base.PuzzlesMobileGridProvider import PuzzlesMobileGridProvider
 
 

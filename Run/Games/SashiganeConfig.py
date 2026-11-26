@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Sashigane.SashiganeSolver import SashiganeSolver
+from Solvers.Puzzles.Sashigane.SashiganeSolver import SashiganeSolver
 from GridProviders.PuzzLink.PuzzLinkSashiganeGridProvider import PuzzLinkSashiganeGridProvider
 from Run.GameRegistry import GameRegistry
 

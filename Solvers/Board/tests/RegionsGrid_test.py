@@ -1,8 +1,8 @@
 ﻿import unittest
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.RegionsGrid import RegionsGrid
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
+from Solvers.Board.RegionsGrid import RegionsGrid
 
 
 class RegionsGridTests(unittest.TestCase):

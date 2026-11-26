@@ -1,8 +1,8 @@
 import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Foseruzu.FoseruzuSolver import FoseruzuSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Foseruzu.FoseruzuSolver import FoseruzuSolver
 
 _ = FoseruzuSolver.cell_empty
 

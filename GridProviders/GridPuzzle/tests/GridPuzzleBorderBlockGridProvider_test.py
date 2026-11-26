@@ -1,8 +1,8 @@
 ﻿import unittest
 
-from PuzzleSolver.Puzzles.BorderBlock.BorderBlockSolver import BorderBlockSolver
+from Solvers.Puzzles.BorderBlock.BorderBlockSolver import BorderBlockSolver
 from GridProviders.GridPuzzle.tests.base_test import GridPuzzleProviderTestBase
-from PuzzleSolver.Board.Grid import Grid
+from Solvers.Board.Grid import Grid
 from GridProviders.GridPuzzle.GridPuzzleBorderBlockGridProvider import GridPuzzleBorderBlockGridProvider
 
 class GridPuzzleBorderBlockGridProviderTests(GridPuzzleProviderTestBase):

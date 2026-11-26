@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.SeeThrough.SeeThroughSolver import SeeThroughSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.SeeThrough.SeeThroughSolver import SeeThroughSolver
 
 _ = 0
 

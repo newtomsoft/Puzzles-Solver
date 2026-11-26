@@ -3,9 +3,9 @@ from unittest import TestCase
 
 from parameterized import parameterized
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Puzzles.Bimaru.BimaruSolver import BimaruSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
+from Solvers.Puzzles.Bimaru.BimaruSolver import BimaruSolver
 
 _ = -1
 

@@ -1,7 +1,7 @@
 import unittest
 from GridProviders.GridPuzzle.tests.base_test import GridPuzzleProviderTestBase
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Bimaru.BimaruSolver import BimaruSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Bimaru.BimaruSolver import BimaruSolver
 from GridProviders.GridPuzzle.GridPuzzleBattleshipsGridProvider import GridPuzzleBattleshipsGridProvider
 
 

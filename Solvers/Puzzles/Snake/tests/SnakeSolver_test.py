@@ -1,7 +1,7 @@
 ﻿from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Snake.SnakeSolver import SnakeSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Snake.SnakeSolver import SnakeSolver
 
 _ = 0
 

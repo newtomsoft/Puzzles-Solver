@@ -2,8 +2,8 @@ from enum import IntEnum
 
 from ortools.sat.python import cp_model
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.GameSolver import GameSolver
 
 
 class ShakashakaCellType(IntEnum):

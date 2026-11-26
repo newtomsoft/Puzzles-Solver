@@ -1,5 +1,5 @@
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Arofuro.ArofuroSolver import ArofuroSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Arofuro.ArofuroSolver import ArofuroSolver
 from GridPlayers.Base.PlaywrightPlayer import PlaywrightPlayer
 
 

@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Doppelblock.DoppelblockSolver import DoppelblockSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Doppelblock.DoppelblockSolver import DoppelblockSolver
 
 _ = DoppelblockSolver.cell_empty
 B = DoppelblockSolver.black_value

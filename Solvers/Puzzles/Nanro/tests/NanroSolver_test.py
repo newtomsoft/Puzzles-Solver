@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Nanro.NanroSolver import NanroSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Nanro.NanroSolver import NanroSolver
 
 _ = 0
 

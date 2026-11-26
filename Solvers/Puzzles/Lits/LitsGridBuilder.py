@@ -1,5 +1,5 @@
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Lits.LitsType import LitsType
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Lits.LitsType import LitsType
 
 
 class LitsGridBuilder:

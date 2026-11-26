@@ -1,8 +1,8 @@
 import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Arofuro.ArofuroSolver import ArofuroSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Arofuro.ArofuroSolver import ArofuroSolver
 
 _ = ArofuroSolver.cell_empty
 B = ArofuroSolver.Black

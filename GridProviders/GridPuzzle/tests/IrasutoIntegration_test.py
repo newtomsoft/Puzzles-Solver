@@ -1,8 +1,8 @@
 ﻿import unittest
 from GridProviders.GridPuzzle.tests.base_test import GridPuzzleProviderTestBase
-from PuzzleSolver.Board.Grid import Grid
+from Solvers.Board.Grid import Grid
 from GridProviders.GridPuzzle.GridPuzzleIrasutoGridProvider import GridPuzzleIrasutoGridProvider
-from PuzzleSolver.Puzzles.Irasuto.IrasutoSolver import IrasutoSolver
+from Solvers.Puzzles.Irasuto.IrasutoSolver import IrasutoSolver
 
 class IrasutoIntegrationTests(GridPuzzleProviderTestBase):
     async def test_scrap_and_solve_irasuto(self):

@@ -1,8 +1,8 @@
 ﻿import unittest
 from GridProviders.GridPuzzle.tests.base_test import GridPuzzleProviderTestBase
-from PuzzleSolver.Board.Grid import Grid
+from Solvers.Board.Grid import Grid
 from GridProviders.GridPuzzle.GridPuzzleSutoretoGridProvider import GridPuzzleSutoretoGridProvider
-from PuzzleSolver.Puzzles.Sutoreto.SutoretoSolver import SutoretoSolver
+from Solvers.Puzzles.Sutoreto.SutoretoSolver import SutoretoSolver
 
 _ = 0
 x = True

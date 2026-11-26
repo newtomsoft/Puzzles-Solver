@@ -1,6 +1,6 @@
 ﻿import math
 
-from PuzzleSolver.Board.Direction import Direction
+from Solvers.Board.Direction import Direction
 
 
 class Position:

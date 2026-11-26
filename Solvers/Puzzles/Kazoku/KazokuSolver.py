@@ -1,7 +1,7 @@
 from ortools.sat.python import cp_model
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.RegionsGrid import RegionsGrid
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.RegionsGrid import RegionsGrid
+from Solvers.Puzzles.GameSolver import GameSolver
 
 
 class KazokuSolver(GameSolver):

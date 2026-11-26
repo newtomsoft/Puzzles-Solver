@@ -1,6 +1,6 @@
-﻿from PuzzleSolver.Board.Grid import Grid
+﻿from Solvers.Board.Grid import Grid
 from GridPlayers.Base.PlaywrightPlayer import PlaywrightPlayer
-from PuzzleSolver.Puzzles.RabbitsAndTrees.RabbitsAndTreesSolver import RabbitsAndTreesSolver
+from Solvers.Puzzles.RabbitsAndTrees.RabbitsAndTreesSolver import RabbitsAndTreesSolver
 
 
 class GridPuzzleRabbitsAndTreesPlayer(PlaywrightPlayer):

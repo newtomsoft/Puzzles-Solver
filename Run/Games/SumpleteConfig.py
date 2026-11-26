@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Sumplete.SumpleteSolver import SumpleteSolver
+from Solvers.Puzzles.Sumplete.SumpleteSolver import SumpleteSolver
 from GridProviders.PlaySumplete.PlaySumpleteGridProvider import PlaySumpleteGridProvider
 from Run.GameRegistry import GameRegistry
 

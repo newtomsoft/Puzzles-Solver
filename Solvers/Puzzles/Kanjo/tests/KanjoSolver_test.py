@@ -1,9 +1,9 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Island import Island
-from PuzzleSolver.Puzzles.Kanjo.KanjoSolver import KanjoSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Island import Island
+from Solvers.Puzzles.Kanjo.KanjoSolver import KanjoSolver
 
 _ = KanjoSolver.cell_empty
 

@@ -1,5 +1,5 @@
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Toichika.ToichikaSolver import ToichikaSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Toichika.ToichikaSolver import ToichikaSolver
 from GridPlayers.Base.PlaywrightPlayer import PlaywrightPlayer
 
 

@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Fubuki.FubukiSolver import FubukiSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Fubuki.FubukiSolver import FubukiSolver
 
 _ = -1
 

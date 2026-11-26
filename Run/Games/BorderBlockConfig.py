@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.BorderBlock.BorderBlockSolver import BorderBlockSolver
+from Solvers.Puzzles.BorderBlock.BorderBlockSolver import BorderBlockSolver
 from GridPlayers.GridPuzzle.GridPuzzleBorderBlockPlayer import GridPuzzleBorderBlockPlayer
 from GridProviders.GridPuzzle.GridPuzzleBorderBlockGridProvider import GridPuzzleBorderBlockGridProvider
 from Run.GameRegistry import GameRegistry

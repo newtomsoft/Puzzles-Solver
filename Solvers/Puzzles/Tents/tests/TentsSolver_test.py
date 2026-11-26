@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Tents.TentsSolver import TentsSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Tents.TentsSolver import TentsSolver
 
 _ = 0
 T = TentsSolver.tree_value

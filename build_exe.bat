@@ -1,13 +1,13 @@
 @echo off
 echo ========================================
-echo Building PuzzleSolver Executable
+echo Building Solvers Executable
 echo ========================================
 echo.
 
 REM Clean previous builds
-if exist "dist\PuzzleSolver" (
+if exist "dist\Solvers" (
     echo Cleaning previous build...
-    rmdir /s /q "dist\PuzzleSolver"
+    rmdir /s /q "dist\Solvers"
 )
 
 if exist "build" (
@@ -24,7 +24,7 @@ if %ERRORLEVEL% EQU 0 (
     echo Build completed successfully!
     echo ========================================
     echo.
-    echo Executable location: dist\PuzzleSolver\PuzzleSolver.exe
+    echo Executable location: dist\Solvers\Solvers.exe
     echo.
     echo IMPORTANT: Before running the executable, you need to:
     echo 1. Install Playwright browsers: playwright install chromium

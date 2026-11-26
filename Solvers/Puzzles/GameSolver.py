@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 
 from ortools.sat.python import cp_model
 
-from PuzzleSolver.Board.Grid import Grid
+from Solvers.Board.Grid import Grid
 
 
 _SEED_MAX = 2**31 - 1 # max int32 pour or-tools

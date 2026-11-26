@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Chocona.ChoconaSolver import ChoconaSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Chocona.ChoconaSolver import ChoconaSolver
 
 _ = -1
 

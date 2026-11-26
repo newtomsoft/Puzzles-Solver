@@ -1,7 +1,7 @@
 ﻿from unittest import TestCase
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.RegionsGrid import RegionsGrid
-from PuzzleSolver.Puzzles.Kazoku.KazokuSolver import KazokuSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.RegionsGrid import RegionsGrid
+from Solvers.Puzzles.Kazoku.KazokuSolver import KazokuSolver
 
 _ = None
 C = KazokuSolver.Circle

@@ -1,7 +1,7 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Puzzles.Sokoban.sokobanSolver import recherche_solution
+from Solvers.Puzzles.Sokoban.sokobanSolver import recherche_solution
 
 
 class SokobanSolverTest(TestCase):

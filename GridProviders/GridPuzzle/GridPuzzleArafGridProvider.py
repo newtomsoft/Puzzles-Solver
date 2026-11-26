@@ -1,7 +1,7 @@
 ﻿from rebrowser_playwright.async_api import BrowserContext
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Araf.ArafSolver import ArafSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Araf.ArafSolver import ArafSolver
 from GridProviders.GridPuzzle.Base.GridPuzzleCanvasProvider import GridPuzzleGridCanvasProvider
 from GridProviders.PlaywrightGridProvider import PlaywrightGridProvider
 

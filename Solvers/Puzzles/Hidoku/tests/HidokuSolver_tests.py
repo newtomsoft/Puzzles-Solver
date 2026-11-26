@@ -1,7 +1,7 @@
 ﻿from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Hidoku.HidokuSolver import HidokuSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Hidoku.HidokuSolver import HidokuSolver
 
 _ = HidokuSolver.cell_empty
 

@@ -1,8 +1,8 @@
 ﻿import unittest
 
-from PuzzleSolver.Puzzles.DosunFuwari.DosunFuwariSolver import DosunFuwariSolver
+from Solvers.Puzzles.DosunFuwari.DosunFuwariSolver import DosunFuwariSolver
 from GridProviders.GridPuzzle.tests.base_test import GridPuzzleProviderTestBase
-from PuzzleSolver.Board.Grid import Grid
+from Solvers.Board.Grid import Grid
 from GridProviders.GridPuzzle.GridPuzzleDosunFuwariGridProvider import GridPuzzleDosunFuwariGridProvider
 
 class GridPuzzleDosunFuwariGridProviderTests(GridPuzzleProviderTestBase):

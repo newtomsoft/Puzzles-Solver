@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Jump.JumpSolver import JumpSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Jump.JumpSolver import JumpSolver
 
 B = JumpSolver.cell_blocked
 _ = JumpSolver.cell_empty

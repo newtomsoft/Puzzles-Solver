@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Nurikabe.NurikabeSolver import NurikabeSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Nurikabe.NurikabeSolver import NurikabeSolver
 
 
 _ = NurikabeSolver.island

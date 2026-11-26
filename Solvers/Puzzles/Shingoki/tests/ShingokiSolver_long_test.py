@@ -1,7 +1,7 @@
 import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Shingoki.ShingokiSolver import ShingokiSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Shingoki.ShingokiSolver import ShingokiSolver
 
 # region
 __ = ' '

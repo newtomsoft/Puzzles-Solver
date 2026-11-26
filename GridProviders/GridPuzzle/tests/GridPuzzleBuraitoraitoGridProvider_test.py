@@ -1,8 +1,8 @@
 import unittest
 from GridProviders.GridPuzzle.tests.base_test import GridPuzzleProviderTestBase
-from PuzzleSolver.Board.Grid import Grid
+from Solvers.Board.Grid import Grid
 from GridProviders.GridPuzzle.GridPuzzleBuraitoraitoGridProvider import GridPuzzleBuraitoraitoGridProvider
-from PuzzleSolver.Puzzles.Buraitoraito.BuraitoraitoSolver import BuraitoraitoSolver
+from Solvers.Puzzles.Buraitoraito.BuraitoraitoSolver import BuraitoraitoSolver
 
 
 class GridPuzzleBuraitoraitoGridProviderTests(GridPuzzleProviderTestBase):

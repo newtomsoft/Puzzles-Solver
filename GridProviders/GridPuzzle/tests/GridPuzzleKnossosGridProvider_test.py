@@ -1,8 +1,8 @@
 import unittest
 from GridProviders.GridPuzzle.tests.base_test import GridPuzzleProviderTestBase
-from PuzzleSolver.Board.Grid import Grid
+from Solvers.Board.Grid import Grid
 from GridProviders.GridPuzzle.GridPuzzleKnossosGridProvider import GridPuzzleKnossosGridProvider
-from PuzzleSolver.Puzzles.Knossos.KnossosSolver import KnossosSolver
+from Solvers.Puzzles.Knossos.KnossosSolver import KnossosSolver
 
 _ = KnossosSolver.cell_empty
 

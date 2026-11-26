@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Dominosa.DominosaSolver import DominosaSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Dominosa.DominosaSolver import DominosaSolver
 
 
 class DominosaSolverTests(TestCase):

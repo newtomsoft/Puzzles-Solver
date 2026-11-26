@@ -1,7 +1,7 @@
 ﻿from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.RegionalYajilin.RegionalYajilinSolver import RegionalYajilinSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.RegionalYajilin.RegionalYajilinSolver import RegionalYajilinSolver
 
 _ = -1
 

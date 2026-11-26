@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Bimaru.BimaruSolver import BimaruSolver
+from Solvers.Puzzles.Bimaru.BimaruSolver import BimaruSolver
 from GridPlayers.PuzzlesMobile.PuzzleBimaruPlayer import PuzzleBimaruPlayer
 from GridProviders.PuzzlesMobile.PuzzleBimaruGridProvider import PuzzleBimaruGridProvider
 from Run.GameRegistry import GameRegistry

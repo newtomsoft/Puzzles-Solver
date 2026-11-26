@@ -1,9 +1,9 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Puzzles.Sudoku.KillerSudoku.KillerSudokuSolver import KillerSudokuSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
+from Solvers.Puzzles.Sudoku.KillerSudoku.KillerSudokuSolver import KillerSudokuSolver
 
 _ = -1
 

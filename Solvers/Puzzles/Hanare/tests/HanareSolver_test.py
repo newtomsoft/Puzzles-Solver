@@ -1,8 +1,8 @@
 ﻿import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.RegionsGrid import RegionsGrid
-from PuzzleSolver.Puzzles.Hanare.HanareSolver import HanareSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.RegionsGrid import RegionsGrid
+from Solvers.Puzzles.Hanare.HanareSolver import HanareSolver
 
 _ = HanareSolver.cell_empty
 

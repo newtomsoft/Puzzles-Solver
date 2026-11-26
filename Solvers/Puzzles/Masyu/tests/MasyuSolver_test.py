@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Masyu.MasyuSolver import MasyuSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Masyu.MasyuSolver import MasyuSolver
 
 _ = ' '
 W = 'w'

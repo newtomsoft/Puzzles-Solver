@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Konarupu.KonarupuSolver import KonarupuSolver
+from Solvers.Puzzles.Konarupu.KonarupuSolver import KonarupuSolver
 from GridPlayers.GridPuzzle.GridPuzzleKonarupuPlayer import GridPuzzleKonarupuPlayer
 from GridProviders.GridPuzzle.GridPuzzleKonarupuGridProvider import GridPuzzleKonarupuGridProvider
 from Run.GameRegistry import GameRegistry

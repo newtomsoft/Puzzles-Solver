@@ -3,7 +3,7 @@ from typing import Any
 
 import puzzlekit
 
-from PuzzleSolver.Board.Grid import Grid
+from Solvers.Board.Grid import Grid
 from GridProviders.GridProvider import GridProvider
 
 

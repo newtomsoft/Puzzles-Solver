@@ -1,9 +1,9 @@
 ﻿import unittest
 from unittest import TestCase
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Puzzles.RabbitsAndTrees.RabbitsAndTreesSolver import RabbitsAndTreesSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
+from Solvers.Board.Direction import Direction
+from Solvers.Puzzles.RabbitsAndTrees.RabbitsAndTreesSolver import RabbitsAndTreesSolver
 
 _ = RabbitsAndTreesSolver.cell_empty
 

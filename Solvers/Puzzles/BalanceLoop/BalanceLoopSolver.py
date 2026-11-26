@@ -1,12 +1,12 @@
 from ortools.sat.python import cp_model
 from ortools.sat.python.cp_model import BoolVarT
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Island import Island
-from PuzzleSolver.Board.IslandsGrid import IslandGrid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Island import Island
+from Solvers.Board.IslandsGrid import IslandGrid
+from Solvers.Board.Position import Position
+from Solvers.Puzzles.GameSolver import GameSolver
 
 
 class BalanceLoopSolver(GameSolver):

@@ -1,8 +1,8 @@
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.RegionsGrid import RegionsGrid
-from PuzzleSolver.Puzzles.Neighbours.NeighboursSolver import NeighboursSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.RegionsGrid import RegionsGrid
+from Solvers.Puzzles.Neighbours.NeighboursSolver import NeighboursSolver
 
 
 _ = NeighboursSolver.cell_empty

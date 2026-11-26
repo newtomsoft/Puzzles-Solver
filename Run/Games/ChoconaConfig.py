@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Chocona.ChoconaSolver import ChoconaSolver
+from Solvers.Puzzles.Chocona.ChoconaSolver import ChoconaSolver
 from GridPlayers.GridPuzzle.GridPuzzleChoconaPlayer import GridPuzzleChoconaPlayer
 from GridProviders.GridPuzzle.GridPuzzleChoconaGridProvider import GridPuzzleChoconaGridProvider
 from Run.GameRegistry import GameRegistry

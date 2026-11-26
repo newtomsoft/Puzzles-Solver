@@ -1,7 +1,7 @@
 import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Shakashaka.ShakashakaSolver import ShakashakaSolver, ShakashakaCellType
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Shakashaka.ShakashakaSolver import ShakashakaSolver, ShakashakaCellType
 
 _ = ShakashakaSolver.input_white
 B = ShakashakaSolver.input_black

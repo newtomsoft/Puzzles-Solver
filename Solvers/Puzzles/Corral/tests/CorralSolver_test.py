@@ -1,7 +1,7 @@
 ﻿from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Corral.CorralSolver import CorralSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Corral.CorralSolver import CorralSolver
 
 _ = CorralSolver.cell_empty
 

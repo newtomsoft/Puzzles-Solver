@@ -1,15 +1,15 @@
-# PuzzleSolver - Guide d'Utilisation
+# Solvers - Guide d'Utilisation
 
 ## Installation
 
 ### Option 1 : Utiliser l'Exécutable (Recommandé)
 
-1. **Télécharger** le dossier `PuzzleSolver` complet
+1. **Télécharger** le dossier `Solvers` complet
 2. **Installer les navigateurs Playwright** (requis une seule fois) :
    ```bash
    playwright install chromium
    ```
-3. **Lancer** l'application : Double-cliquer sur `PuzzleSolver.exe`
+3. **Lancer** l'application : Double-cliquer sur `Solvers.exe`
 
 ### Option 2 : Depuis le Code Source
 
@@ -59,7 +59,7 @@ Pour exécuter sans afficher le navigateur :
 ## Dépannage
 
 ### L'exécutable ne démarre pas
-- Vérifier que tous les fichiers du dossier `PuzzleSolver` sont présents
+- Vérifier que tous les fichiers du dossier `Solvers` sont présents
 - Vérifier les logs dans la console
 
 ### "Navigateur non trouvé"
@@ -86,7 +86,7 @@ Voir le fichier LICENSE dans le dépôt.
 Ce projet inclut un workflow d'intégration continue `.github/workflows/build_release.yml` qui permet :
 
 1.  **Build Automatique** : À chaque push de tag `v*` ou déclenchement manuel.
-2.  **Création de Release** : Génère automatiquement une Release GitHub avec le fichier `PuzzleSolver.zip` attaché.
+2.  **Création de Release** : Génère automatiquement une Release GitHub avec le fichier `Solvers.zip` attaché.
 
 ### Pour créer une nouvelle version :
 

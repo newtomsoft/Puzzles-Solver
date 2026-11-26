@@ -1,9 +1,9 @@
 import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.KinKonKan.KinKonKanSolver import KinKonKanSolver
-from PuzzleSolver.Board.RegionsGrid import RegionsGrid
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.KinKonKan.KinKonKanSolver import KinKonKanSolver
+from Solvers.Board.RegionsGrid import RegionsGrid
 
 _ = '.'
 S = KinKonKanSolver.slash

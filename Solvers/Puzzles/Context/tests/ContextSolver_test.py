@@ -1,7 +1,7 @@
 import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Context.ContextSolver import ContextSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Context.ContextSolver import ContextSolver
 
 _ = ContextSolver.cell_empty
 B = ContextSolver.black

@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.FiveCells.shapes import ALL_SHAPES as PENTOMINOS
+from Solvers.Puzzles.FiveCells.shapes import ALL_SHAPES as PENTOMINOS
 
 TETROMINOS = [
     [(0, 0), (0, 1), (0, 2), (0, 3)],

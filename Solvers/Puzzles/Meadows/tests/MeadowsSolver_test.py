@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Meadows.MeadowsSolver import MeadowsSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Meadows.MeadowsSolver import MeadowsSolver
 
 _ = MeadowsSolver.cell_empty
 

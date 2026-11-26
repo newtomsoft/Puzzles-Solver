@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Heyablock.HeyablockSolver import HeyablockSolver
+from Solvers.Puzzles.Heyablock.HeyablockSolver import HeyablockSolver
 from GridPlayers.GridPuzzle.GridPuzzleHeyablockPlayer import GridPuzzleHeyablockPlayer
 from GridProviders.GridPuzzle.GridPuzzleHeyablockGridProvider import GridPuzzleHeyablockGridProvider
 from Run.GameRegistry import GameRegistry

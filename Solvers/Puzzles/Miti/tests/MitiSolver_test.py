@@ -1,8 +1,8 @@
 ﻿from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Miti.MitiSolver import MitiSolver
-from PuzzleSolver.Puzzles.utils import positions
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Miti.MitiSolver import MitiSolver
+from Solvers.Puzzles.utils import positions
 
 
 class MitiSolverTest(TestCase):

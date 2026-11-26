@@ -1,10 +1,10 @@
 from ortools.sat.python import cp_model
 from ortools.sat.python.cp_model import CpSolver
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
+from Solvers.Puzzles.GameSolver import GameSolver
 
 
 class ArofuroSolver(GameSolver):

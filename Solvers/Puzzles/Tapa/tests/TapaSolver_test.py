@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Tapa.TapaSolver import TapaSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Tapa.TapaSolver import TapaSolver
 
 _ = 0
 X = 1

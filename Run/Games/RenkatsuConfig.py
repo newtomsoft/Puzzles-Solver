@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Renkatsu.RenkatsuSolver import RenkatsuSolver
+from Solvers.Puzzles.Renkatsu.RenkatsuSolver import RenkatsuSolver
 from GridPlayers.GridPuzzle.GridPuzzleRenkatsuPlayer import GridPuzzleRenkatsuPlayer
 from GridProviders.GridPuzzle.GridPuzzleRenkatsuGridProvider import GridPuzzleRenkatsuGridProvider
 from Run.GameRegistry import GameRegistry

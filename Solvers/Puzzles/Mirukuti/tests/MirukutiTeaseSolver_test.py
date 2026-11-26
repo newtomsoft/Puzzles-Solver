@@ -1,7 +1,7 @@
 ﻿import unittest
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Island import Island
-from PuzzleSolver.Puzzles.Mirukuti.MirukutiTeaseSolver import MirukutiTeaseSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Island import Island
+from Solvers.Puzzles.Mirukuti.MirukutiTeaseSolver import MirukutiTeaseSolver
 
 class MirukutiTeaseSolverTest(unittest.TestCase):
     def test_solve_5x5_31n6d(self):

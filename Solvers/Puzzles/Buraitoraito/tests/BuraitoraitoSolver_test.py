@@ -1,7 +1,7 @@
 import unittest
 from unittest import TestCase
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Buraitoraito.BuraitoraitoSolver import BuraitoraitoSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Buraitoraito.BuraitoraitoSolver import BuraitoraitoSolver
 
 class BuraitoraitoSolverTests(TestCase):
     def test_6x6_puzzle(self):

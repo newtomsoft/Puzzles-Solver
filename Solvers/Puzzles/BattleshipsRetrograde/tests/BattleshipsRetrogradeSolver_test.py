@@ -1,8 +1,8 @@
 # import unittest
 # from unittest import TestCase
 #
-# from PuzzleSolver.Board.Grid import Grid
-# from PuzzleSolver.Puzzles.BattleshipsRetrograde.BattleshipsRetrogradeSolver import BattleshipsRetrogradeSolver
+# from Solvers.Board.Grid import Grid
+# from Solvers.Puzzles.BattleshipsRetrograde.BattleshipsRetrogradeSolver import BattleshipsRetrogradeSolver
 #
 # _ = -1
 #

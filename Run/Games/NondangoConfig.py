@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Nondango.NondangoSolver import NondangoSolver
+from Solvers.Puzzles.Nondango.NondangoSolver import NondangoSolver
 from GridPlayers.GridPuzzle.GridPuzzleNondangoPlayer import GridPuzzleNondangoPlayer
 from GridProviders.GridPuzzle.GridPuzzleNondangoGridProvider import GridPuzzleNondangoGridProvider
 from Run.GameRegistry import GameRegistry

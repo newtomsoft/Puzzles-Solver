@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.SheepAndWolves.SheepAndWolvesSolver import SheepAndWolvesSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.SheepAndWolves.SheepAndWolvesSolver import SheepAndWolvesSolver
 
 _ = '.'
 S = SheepAndWolvesSolver.S

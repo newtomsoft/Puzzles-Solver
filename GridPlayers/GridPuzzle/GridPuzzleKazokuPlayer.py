@@ -1,6 +1,6 @@
 ﻿from rebrowser_playwright.async_api import Page
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
 from GridPlayers.Base.PlaywrightPlayer import PlaywrightPlayer
 from GridPlayers.Base.PlayStatus import PlayStatus
 

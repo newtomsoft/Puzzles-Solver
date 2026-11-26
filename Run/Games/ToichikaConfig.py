@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Toichika.ToichikaSolver import ToichikaSolver
+from Solvers.Puzzles.Toichika.ToichikaSolver import ToichikaSolver
 from GridPlayers.GridPuzzle.GridPuzzleToichikaPlayer import GridPuzzleToichikaPlayer
 from GridProviders.GridPuzzle.GridPuzzleToichikaGridProvider import GridPuzzleToichikaGridProvider
 from Run.GameRegistry import GameRegistry

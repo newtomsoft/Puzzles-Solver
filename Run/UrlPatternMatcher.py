@@ -138,7 +138,7 @@ import Run.Games.YajilinConfig
 import Run.Games.YinYangConfig
 import Run.Games.YonmasuConfig
 import Run.Games.ZipConfig
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
+from Solvers.Puzzles.GameSolver import GameSolver
 from GridPlayers.Base.GridPlayer import GridPlayer
 from GridProviders.GridProvider import GridProvider
 from Run.GameRegistry import GameRegistry

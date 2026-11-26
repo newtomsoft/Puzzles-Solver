@@ -1,8 +1,8 @@
 ﻿import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Puzzles.Summandum.SummandumSolver import SummandumSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
+from Solvers.Puzzles.Summandum.SummandumSolver import SummandumSolver
 
 _ = SummandumSolver.cell_empty
 

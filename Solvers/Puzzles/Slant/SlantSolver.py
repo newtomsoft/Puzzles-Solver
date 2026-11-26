@@ -1,8 +1,8 @@
 from ortools.sat.python import cp_model
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.SlantGrid import SlantGrid
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Board.SlantGrid import SlantGrid
+from Solvers.Puzzles.GameSolver import GameSolver
 
 
 class SlantSolver(GameSolver):

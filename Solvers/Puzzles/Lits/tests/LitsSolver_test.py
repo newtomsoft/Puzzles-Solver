@@ -1,7 +1,7 @@
 import unittest
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Lits.LitsSolver import LitsSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Lits.LitsSolver import LitsSolver
 
 _ = LitsSolver.cell_empty
 

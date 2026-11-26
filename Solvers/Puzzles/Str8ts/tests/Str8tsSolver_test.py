@@ -1,7 +1,7 @@
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Str8ts.Str8tsSolver import Str8tsSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Str8ts.Str8tsSolver import Str8tsSolver
 
 _ = 0
 x = True

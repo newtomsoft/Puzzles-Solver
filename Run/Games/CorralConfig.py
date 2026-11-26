@@ -1,4 +1,4 @@
-﻿from PuzzleSolver.Puzzles.Corral.CorralSolver import CorralSolver
+﻿from Solvers.Puzzles.Corral.CorralSolver import CorralSolver
 from GridPlayers.GridPuzzle.GridPuzzleCorralPlayer import GridPuzzleCorralPlayer
 from GridProviders.GridPuzzle.GridPuzzleCorralGridProvider import GridPuzzleCorralGridProvider
 from Run.GameRegistry import GameRegistry

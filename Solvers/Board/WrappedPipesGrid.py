@@ -1,8 +1,8 @@
 ﻿from typing import Tuple
 
-from PuzzleSolver.Board.Pipe import Pipe
-from PuzzleSolver.Board.Position import Position
-from PuzzleSolver.Board.WrappedGrid import WrappedGrid
+from Solvers.Board.Pipe import Pipe
+from Solvers.Board.Position import Position
+from Solvers.Board.WrappedGrid import WrappedGrid
 
 
 class WrappedPipesGrid(WrappedGrid[Pipe]):

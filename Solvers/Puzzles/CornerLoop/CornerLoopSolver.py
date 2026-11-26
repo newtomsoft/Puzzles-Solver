@@ -1,3 +1,3 @@
-from PuzzleSolver.Puzzles.Konarupu.KonarupuSolver import KonarupuSolver
+from Solvers.Puzzles.Konarupu.KonarupuSolver import KonarupuSolver
 
 CornerLoopSolver = KonarupuSolver

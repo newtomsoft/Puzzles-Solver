@@ -1,8 +1,8 @@
 import asyncio
 import json
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Tents.TentsSolver import TentsSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Tents.TentsSolver import TentsSolver
 from GridProviders.Vuqq.Base.VuqqGridProvider import VuqqGridProvider
 
 

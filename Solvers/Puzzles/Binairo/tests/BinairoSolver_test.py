@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Binairo.BinairoSolver import BinairoSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Binairo.BinairoSolver import BinairoSolver
 
 _ = -1
 

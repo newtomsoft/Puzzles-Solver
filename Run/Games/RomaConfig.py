@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Roma.RomaSolver import RomaSolver
+from Solvers.Puzzles.Roma.RomaSolver import RomaSolver
 from GridProviders.PuzzLink.PuzzLinkRomaGridProvider import PuzzLinkRomaGridProvider
 from GridPlayers.PuzzLink.PuzzLinkRomaPlayer import PuzzLinkRomaPlayer
 from Run.GameRegistry import GameRegistry

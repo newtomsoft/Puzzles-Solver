@@ -2,9 +2,9 @@
 
 from bs4.element import AttributeValueList
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Board.Position import Position
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
 
 
 class GridPuzzleProvider:

@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch, AsyncMock
 
-from PuzzleSolver.Puzzles.Tents.TentsSolver import TentsSolver
+from Solvers.Puzzles.Tents.TentsSolver import TentsSolver
 from GridProviders.GridPuzzle.GridPuzzleTentsGridProvider import GridPuzzleTentsGridProvider
 
 

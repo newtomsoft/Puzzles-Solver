@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.SlantGrid import SlantGrid
-from PuzzleSolver.Puzzles.utils import positions
+from Solvers.Board.SlantGrid import SlantGrid
+from Solvers.Puzzles.utils import positions
 
 
 class GridTest(TestCase):

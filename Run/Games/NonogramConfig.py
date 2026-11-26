@@ -1,4 +1,4 @@
-from PuzzleSolver.Puzzles.Nonogram.NonogramSolver import NonogramSolver
+from Solvers.Puzzles.Nonogram.NonogramSolver import NonogramSolver
 from GridPlayers.PuzzlesMobile.PuzzleNonogramsGrid import PuzzleNonogramsPlayer
 from GridProviders.PuzzlesMobile.PuzzleNonogramsGridProvider import PuzzleNonogramsGridProvider
 from Run.GameRegistry import GameRegistry

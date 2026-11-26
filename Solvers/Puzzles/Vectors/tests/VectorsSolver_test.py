@@ -1,8 +1,8 @@
 ﻿import unittest
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.Vectors.VectorsSolver import VectorsSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.Vectors.VectorsSolver import VectorsSolver
 
 _ = ''
 

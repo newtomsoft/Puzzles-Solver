@@ -1,8 +1,8 @@
 from playwright.async_api import BrowserContext
 
-from PuzzleSolver.Board.Direction import Direction
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
+from Solvers.Board.Direction import Direction
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.GameSolver import GameSolver
 from GridProviders.PlaywrightGridProvider import PlaywrightGridProvider
 
 

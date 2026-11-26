@@ -1,8 +1,8 @@
 from unittest import TestCase
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles import GameSolver
-from PuzzleSolver.Puzzles.Yakazu.YakazuSolver import YakazuSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles import GameSolver
+from Solvers.Puzzles.Yakazu.YakazuSolver import YakazuSolver
 
 _ = GameSolver.cell_empty
 x = True

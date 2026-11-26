@@ -6,8 +6,8 @@ from pathlib import Path
 
 from GameComponentFactory import GameComponentFactory
 
-from PuzzleSolver.Board.Grid import Grid
-from PuzzleSolver.Puzzles.GameSolver import GameSolver
+from Solvers.Board.Grid import Grid
+from Solvers.Puzzles.GameSolver import GameSolver
 from GridPlayers.Base.PlayStatus import PlayStatus
 
 
