@@ -95,6 +95,7 @@ from Solvers.Puzzles.No4InARow.No4InARowSolver import No4InARowSolver
 from Solvers.Puzzles.Nondango.NondangoSolver import NondangoSolver
 from Solvers.Puzzles.Nonogram.NonogramSolver import NonogramSolver
 from Solvers.Puzzles.Norinori.NorinoriSolver import NorinoriSolver
+from Solvers.Puzzles.NumberBall.NumberBallSolver import NumberBallSolver
 from Solvers.Puzzles.NumberChain.NumberChainSolver import NumberChainSolver
 from Solvers.Puzzles.NumberCross.NumberCrossSolver import NumberCrossSolver
 from Solvers.Puzzles.NumberLink.NumberLinkSolver import NumberLinkSolver
@@ -255,6 +256,7 @@ SOLVERS: dict[str, type] = {
     "nondango": NondangoSolver,
     "nonogram": NonogramSolver,
     "norinori": NorinoriSolver,
+    "numberball": NumberBallSolver,
     "numberchain": NumberChainSolver,
     "numbercross": NumberCrossSolver,
     "numberlink": NumberLinkSolver,
