@@ -13,6 +13,11 @@ _SORTED_PUZZLES_GRIDS = [
          (55, 2), (62, 3), (63, 4), (64, 6), (67, 2), (75, 3), (77, 4)],
         [115, 125, 135, 141, 147, 151, 153, 154, 157, 174],
         [(0, 4), (1, 4), (2, 4), (3, 0), (3, 6), (4, 0), (4, 2), (4, 3), (4, 6), (6, 3)],
+        [(0, 1, 1, 1), (0, 2, 1, 2), (0, 3, 0, 4), (0, 3, 1, 3), (1, 0, 1, 1),
+         (1, 2, 2, 2), (1, 3, 1, 4), (1, 3, 2, 3), (2, 0, 2, 1), (2, 0, 3, 0),
+         (2, 1, 2, 2), (2, 3, 2, 4), (2, 4, 3, 4), (2, 5, 3, 5), (3, 0, 4, 0),
+         (3, 1, 3, 2), (3, 1, 4, 1), (3, 2, 4, 2), (3, 3, 4, 3), (3, 4, 4, 4),
+         (3, 5, 4, 5), (4, 2, 4, 3), (5, 2, 5, 3)],
     ),
     (
         "TSUD-3-013P",
@@ -20,6 +25,12 @@ _SORTED_PUZZLES_GRIDS = [
          (63, 5), (65, 2), (66, 1), (74, 4)],
         [112, 115, 116, 132, 144, 152, 164, 165, 167, 172],
         [(0, 1), (0, 4), (0, 5), (2, 1), (3, 3), (4, 1), (5, 3), (5, 4), (5, 6), (6, 1)],
+        [(0, 0, 0, 1), (0, 2, 1, 2), (0, 3, 0, 4), (0, 4, 0, 5), (1, 0, 1, 1),
+         (1, 1, 1, 2), (1, 1, 2, 1), (1, 2, 1, 3), (1, 3, 1, 4), (1, 4, 1, 5),
+         (2, 0, 2, 1), (2, 2, 2, 3), (2, 3, 2, 4), (2, 3, 3, 3), (2, 4, 2, 5),
+         (3, 0, 3, 1), (3, 1, 4, 1), (3, 2, 3, 3), (3, 4, 3, 5), (3, 4, 4, 4),
+         (4, 0, 4, 1), (4, 1, 4, 2), (4, 2, 4, 3), (4, 2, 5, 2), (4, 3, 4, 4),
+         (4, 3, 5, 3), (4, 4, 5, 4), (4, 5, 5, 5), (5, 0, 5, 1)],
     ),
     (
         "TSUD-3-003P",
@@ -27,12 +38,22 @@ _SORTED_PUZZLES_GRIDS = [
          (55, 6), (56, 4), (65, 1), (67, 3), (77, 6)],
         [112, 115, 134, 135, 141, 145, 147, 154, 172, 175],
         [(0, 1), (0, 4), (2, 3), (2, 4), (3, 0), (3, 4), (3, 6), (4, 3), (6, 1), (6, 4)],
+        [(0, 0, 0, 1), (0, 3, 0, 4), (1, 0, 1, 1), (1, 1, 2, 1), (1, 2, 2, 2),
+         (1, 3, 1, 4), (1, 3, 2, 3), (2, 0, 3, 0), (2, 1, 3, 1), (2, 2, 2, 3),
+         (2, 3, 2, 4), (2, 4, 3, 4), (2, 5, 3, 5), (3, 1, 3, 2), (3, 2, 3, 3),
+         (3, 2, 4, 2), (3, 3, 3, 4), (4, 1, 5, 1), (4, 2, 4, 3), (4, 2, 5, 2),
+         (4, 3, 4, 4), (5, 0, 5, 1), (5, 3, 5, 4)],
     ),
     (
         "TSUD-5-010P",
         [(22, 3), (25, 5), (27, 4), (34, 4), (36, 5), (46, 3), (54, 6), (55, 3), (62, 2), (65, 4)],
         [114, 115, 135, 147, 151, 152, 153, 154, 157, 174],
         [(0, 3), (0, 4), (2, 4), (3, 6), (4, 0), (4, 1), (4, 2), (4, 3), (4, 6), (6, 3)],
+        [(0, 1, 1, 1), (0, 2, 0, 3), (0, 2, 1, 2), (0, 3, 0, 4), (1, 0, 1, 1),
+         (1, 2, 2, 2), (1, 3, 1, 4), (1, 3, 2, 3), (2, 0, 2, 1), (2, 1, 2, 2),
+         (2, 3, 2, 4), (2, 4, 3, 4), (2, 5, 3, 5), (3, 0, 3, 1), (3, 0, 4, 0),
+         (3, 1, 3, 2), (3, 1, 4, 1), (3, 2, 4, 2), (3, 3, 4, 3), (3, 4, 4, 4),
+         (3, 5, 4, 5), (4, 2, 4, 3), (5, 2, 5, 3)],
     ),
 ]
 
@@ -52,9 +73,41 @@ def _build_url(clues, dots, size=6):
     return f"https://swaroopg92.github.io/penpa-edit/#m=solve&p={puzzle_data}"
 
 
+def _wall_keys(solution):
+    return {
+        tuple(coordinate
+              for position in sorted(wall, key=lambda item: (item.r, item.c))
+              for coordinate in (position.r, position.c))
+        for wall in solution.walls
+    }
+
+
+def _region_cells(game):
+    regions = {}
+    for position, region in game.get_region_solution():
+        regions.setdefault(region, set()).add((position.r, position.c))
+    return regions.values()
+
+
+def _is_connected(cells):
+    remaining = set(cells)
+    if not remaining:
+        return False
+
+    stack = [next(iter(remaining))]
+    visited = set(stack)
+    while stack:
+        row, column = stack.pop()
+        for neighbor in ((row + 1, column), (row - 1, column), (row, column + 1), (row, column - 1)):
+            if neighbor in remaining and neighbor not in visited:
+                visited.add(neighbor)
+                stack.append(neighbor)
+    return visited == remaining
+
+
 class PenpaTripodSudokuGridProviderTests(TestCase):
     def test_decodes_tripod_points_and_clues(self):
-        _, clues, dots, expected_points = _SORTED_PUZZLES_GRIDS[0]
+        _, clues, dots, expected_points, _ = _SORTED_PUZZLES_GRIDS[0]
 
         grid, tripod_points = PenpaTripodSudokuGridProvider.get_grid_from_url(_build_url(clues, dots))
 
@@ -69,7 +122,7 @@ class PenpaTripodSudokuGridProviderTests(TestCase):
         self.assertEqual(expected_points, sorted(tripod_points))
 
     def test_decodes_all_sorted_puzzles_grids(self):
-        for name, clues, dots, expected_points in _SORTED_PUZZLES_GRIDS:
+        for name, clues, dots, expected_points, _ in _SORTED_PUZZLES_GRIDS:
             with self.subTest(name=name):
                 grid, tripod_points = PenpaTripodSudokuGridProvider.get_grid_from_url(_build_url(clues, dots))
 
@@ -79,7 +132,7 @@ class PenpaTripodSudokuGridProviderTests(TestCase):
                 self.assertEqual(expected_points, sorted(tripod_points))
 
     def test_decoded_grid_is_solvable(self):
-        for name, clues, dots, _ in _SORTED_PUZZLES_GRIDS:
+        for name, clues, dots, _, _ in _SORTED_PUZZLES_GRIDS:
             with self.subTest(name=name):
                 grid, tripod_points = PenpaTripodSudokuGridProvider.get_grid_from_url(_build_url(clues, dots))
                 game = TripodSudokuSolver(grid, tripod_points)
@@ -88,6 +141,22 @@ class PenpaTripodSudokuGridProviderTests(TestCase):
 
                 self.assertFalse(solution.is_empty())
                 self.assertTrue(game.get_other_solution().is_empty())
+
+    def test_regions_match_official_solutions(self):
+        for name, clues, dots, _, expected_walls in _SORTED_PUZZLES_GRIDS:
+            with self.subTest(name=name):
+                grid, tripod_points = PenpaTripodSudokuGridProvider.get_grid_from_url(_build_url(clues, dots))
+                game = TripodSudokuSolver(grid, tripod_points)
+
+                solution = game.get_solution()
+
+                self.assertEqual(set(expected_walls), _wall_keys(solution))
+                regions = list(_region_cells(game))
+                self.assertEqual(6, len(regions))
+                for cells in regions:
+                    self.assertEqual(6, len(cells))
+                    self.assertEqual(list(range(1, 7)), sorted(solution[row, column] for row, column in cells))
+                    self.assertTrue(_is_connected(cells))
 
     def test_follows_solve_online_link(self):
         self.assertEqual(
