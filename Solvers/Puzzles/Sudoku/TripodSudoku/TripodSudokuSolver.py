@@ -37,6 +37,14 @@ class TripodSudokuSolver(SudokuBaseSolver):
             if (row, column) in corners:
                 raise ValueError("A tripod point cannot be a grid corner")
 
+    def get_region_solution(self) -> Grid:
+        if self._region_vars is None:
+            self.get_solution()
+        return Grid([
+            [self._solver.value(variable) for variable in row]
+            for row in self._region_vars.matrix
+        ])
+
     def _add_specific_constraints(self):
         size = self.rows_number
         cells = [Position(r, c) for r in range(size) for c in range(size)]

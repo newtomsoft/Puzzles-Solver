@@ -81,6 +81,29 @@ class TripodSudokuSolverTests(TestCase):
 
         self.assertEqual(expected_solution, TripodSudokuSolver(grid, tripod_points).get_solution())
 
+    def test_region_solution(self):
+        grid = Grid([
+            [4, _, 5, _, _],
+            [_, _, _, _, 3],
+            [_, _, _, _, _],
+            [1, _, _, _, _],
+            [_, _, 1, _, 4],
+        ])
+        tripod_points = {(0, 4), (1, 0), (2, 0), (2, 3), (3, 2), (3, 3), (4, 5), (5, 2)}
+        expected_regions = {
+            frozenset({(0, 0), (0, 1), (0, 2), (0, 3), (1, 3)}),
+            frozenset({(0, 4), (1, 4), (2, 3), (2, 4), (3, 4)}),
+            frozenset({(1, 0), (1, 1), (1, 2), (2, 1), (2, 2)}),
+            frozenset({(2, 0), (3, 0), (3, 1), (4, 0), (4, 1)}),
+            frozenset({(3, 2), (3, 3), (4, 2), (4, 3), (4, 4)}),
+        }
+        regions = TripodSudokuSolver(grid, tripod_points).get_region_solution()
+        actual_regions = {}
+        for position, region in regions:
+            actual_regions.setdefault(region, set()).add((position.r, position.c))
+
+        self.assertEqual(expected_regions, {frozenset(cells) for cells in actual_regions.values()})
+
     def test_tripod_points_accept_position_objects(self):
         grid = Grid([
             [4, _, 5, _, _],
