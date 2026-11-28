@@ -99,8 +99,14 @@ https://gridpuzzle.com/traffic-lights/evil-12
 https://gridpuzzle.com/trilogy/evil-10  
 https://gridpuzzle.com/usotatami/size-9  
 https://gridpuzzle.com/wamuzu/size-12  
-https://gridpuzzle.com/yajikabe/evil-12  
-https://gridpuzzle.com/yajilin/evil-12  
+https://gridpuzzle.com/yajikabe/evil-12
+https://gridpuzzle.com/yajilin/evil-12
+
+## Sorted Puzzles
+https://sortedpuzzles.com/multiple-snakes-msnk-3-003p/
+https://sortedpuzzles.com/multiple-snakes-msnk-3-008p/
+https://sortedpuzzles.com/multiple-snakes-msnk-4-009p/
+https://sortedpuzzles.com/multiple-snakes-msnk-5-010p/
 
 ## Puzzle Mobiles
 https://www.puzzle-aquarium.com/?size=8  

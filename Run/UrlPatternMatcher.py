@@ -76,6 +76,7 @@ import Run.Games.MirukutiConfig
 import Run.Games.MirukutiTeaseConfig
 import Run.Games.MitiConfig
 import Run.Games.MoonsunConfig
+import Run.Games.MultipleSnakesConfig
 import Run.Games.NanroConfig
 import Run.Games.NeighboursConfig
 import Run.Games.NondangoConfig
@@ -233,6 +234,7 @@ class UrlPatternMatcher:
         Run.Games.MirukutiTeaseConfig.register()
         Run.Games.MitiConfig.register()
         Run.Games.MoonsunConfig.register()
+        Run.Games.MultipleSnakesConfig.register()
         Run.Games.NanroConfig.register()
         Run.Games.NeighboursConfig.register()
         Run.Games.NondangoConfig.register()

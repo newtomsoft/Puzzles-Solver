@@ -89,6 +89,7 @@ from Solvers.Puzzles.Mirukuti.MirukutiTeaseSolver import MirukutiTeaseSolver
 from Solvers.Puzzles.Miti.MitiSolver import MitiSolver
 from Solvers.Puzzles.Mobiriti.MobiritiSolver import MobiritiSolver
 from Solvers.Puzzles.Moonsun.MoonsunSolver import MoonsunSolver
+from Solvers.Puzzles.MultipleSnakes.MultipleSnakesSolver import MultipleSnakesSolver
 from Solvers.Puzzles.Nanro.NanroSolver import NanroSolver
 from Solvers.Puzzles.Neighbours.NeighboursSolver import NeighboursSolver
 from Solvers.Puzzles.No4InARow.No4InARowSolver import No4InARowSolver
@@ -250,6 +251,7 @@ SOLVERS: dict[str, type] = {
     "miti": MitiSolver,
     "mobiriti": MobiritiSolver,
     "moonsun": MoonsunSolver,
+    "multiplesnakes": MultipleSnakesSolver,
     "nanro": NanroSolver,
     "neighbours": NeighboursSolver,
     "no4inarow": No4InARowSolver,
