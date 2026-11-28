@@ -1,0 +1,131 @@
+import unittest
+from unittest import TestCase
+
+from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
+from Solvers.Puzzles.Sudoku.TripodSudoku.TripodSudokuSolver import TripodSudokuSolver
+
+_ = -1
+
+
+class TripodSudokuSolverTests(TestCase):
+    def test_solution_5x5(self):
+        grid = Grid([
+            [4, _, 5, _, _],
+            [_, _, _, _, 3],
+            [_, _, _, _, _],
+            [1, _, _, _, _],
+            [_, _, 1, _, 4],
+        ])
+        tripod_points = {(0, 4), (1, 0), (2, 0), (2, 3), (3, 2), (3, 3), (4, 5), (5, 2)}
+        expected_solution = Grid([
+            [4, 3, 5, 2, 1],
+            [2, 5, 4, 1, 3],
+            [5, 1, 3, 4, 2],
+            [1, 4, 2, 3, 5],
+            [3, 2, 1, 5, 4],
+        ])
+        game = TripodSudokuSolver(grid, tripod_points)
+
+        solution = game.get_solution()
+        other_solution = game.get_other_solution()
+
+        self.assertEqual(expected_solution, solution)
+        self.assertTrue(other_solution.is_empty())
+
+    def test_solution_6x6(self):
+        grid = Grid([
+            [_, 2, _, 4, _, _],
+            [2, _, _, 5, _, _],
+            [_, _, _, _, _, _],
+            [_, _, _, _, _, _],
+            [_, _, _, _, 3, _],
+            [6, _, _, _, _, _],
+        ])
+        tripod_points = {(0, 2), (1, 0), (1, 3), (3, 0), (3, 4), (3, 6), (4, 1), (4, 4), (5, 6), (6, 4)}
+        expected_solution = Grid([
+            [1, 2, 3, 4, 5, 6],
+            [2, 3, 4, 5, 6, 1],
+            [3, 4, 5, 6, 1, 2],
+            [4, 5, 6, 1, 2, 3],
+            [5, 6, 1, 2, 3, 4],
+            [6, 1, 2, 3, 4, 5],
+        ])
+        game = TripodSudokuSolver(grid, tripod_points)
+
+        solution = game.get_solution()
+        other_solution = game.get_other_solution()
+
+        self.assertEqual(expected_solution, solution)
+        self.assertTrue(other_solution.is_empty())
+
+    def test_solution_9x9(self):
+        grid = Grid([
+            [_, _, _, _, _, _, 7, 8, 9],
+            [2, _, _, _, 6, 7, _, 9, 1],
+            [_, 4, _, 6, 7, _, _, 1, 2],
+            [4, _, _, 7, 8, 9, _, 2, 3],
+            [5, _, _, _, 9, _, 2, 3, 4],
+            [6, 7, _, _, 1, _, 3, 4, _],
+            [7, 8, 9, _, _, _, _, _, _],
+            [8, 9, _, 2, _, 4, _, 6, _],
+            [9, _, 2, _, _, _, 6, _, _],
+        ])
+        tripod_points = {
+            (0, 1), (0, 2), (2, 1), (3, 1), (3, 8), (3, 9), (4, 1), (4, 9),
+            (5, 1), (5, 9), (6, 1), (6, 9), (7, 9), (8, 0), (8, 2), (8, 9),
+        }
+        expected_solution = Grid([
+            [(r + c) % 9 + 1 for c in range(9)] for r in range(9)
+        ])
+
+        self.assertEqual(expected_solution, TripodSudokuSolver(grid, tripod_points).get_solution())
+
+    def test_tripod_points_accept_position_objects(self):
+        grid = Grid([
+            [4, _, 5, _, _],
+            [_, _, _, _, 3],
+            [_, _, _, _, _],
+            [1, _, _, _, _],
+            [_, _, 1, _, 4],
+        ])
+        tripod_points = {Position(r, c) for r, c in [(0, 4), (1, 0), (2, 0), (2, 3), (3, 2), (3, 3), (4, 5), (5, 2)]}
+        expected_solution = Grid([
+            [4, 3, 5, 2, 1],
+            [2, 5, 4, 1, 3],
+            [5, 1, 3, 4, 2],
+            [1, 4, 2, 3, 5],
+            [3, 2, 1, 5, 4],
+        ])
+
+        self.assertEqual(expected_solution, TripodSudokuSolver(grid, tripod_points).get_solution())
+
+    def test_tripod_point_outside_grid(self):
+        grid = Grid([[_, _], [_, _]])
+
+        with self.assertRaises(ValueError) as context:
+            TripodSudokuSolver(grid, {(3, 0)})
+
+        self.assertEqual("Tripod points must be grid vertices", str(context.exception))
+
+    def test_tripod_point_on_corner(self):
+        grid = Grid([[_, _], [_, _]])
+
+        with self.assertRaises(ValueError) as context:
+            TripodSudokuSolver(grid, {(0, 0)})
+
+        self.assertEqual("A tripod point cannot be a grid corner", str(context.exception))
+
+    def test_inconsistent_tripod_points_have_no_solution(self):
+        grid = Grid([
+            [_, _, _],
+            [_, _, _],
+            [_, _, _],
+        ])
+        tripod_points = {(r, c) for r in range(4) for c in range(4) if (r, c) not in {(0, 0), (0, 3), (3, 0), (3, 3)}}
+
+        self.assertTrue(TripodSudokuSolver(grid, tripod_points).get_solution().is_empty())
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -134,6 +134,7 @@ from Solvers.Puzzles.Yakazu.YakazuSolver import YakazuSolver
 from Solvers.Puzzles.Sudoku.JigsawSudoku.JigsawSudokuSolver import JigsawSudokuSolver
 from Solvers.Puzzles.Sudoku.KillerSudoku.KillerSudokuSolver import KillerSudokuSolver
 from Solvers.Puzzles.Sudoku.Sudoku.SudokuSolver import SudokuSolver
+from Solvers.Puzzles.Sudoku.TripodSudoku.TripodSudokuSolver import TripodSudokuSolver
 from Solvers.Puzzles.Summandum.SummandumSolver import SummandumSolver
 from Solvers.Puzzles.Sumplete.SumpleteSolver import SumpleteSolver
 from Solvers.Puzzles.Suriza.SurizaSolver import SurizaSolver
@@ -309,6 +310,7 @@ SOLVERS: dict[str, type] = {
     "toichika": ToichikaSolver,
     "tracenumbers": TraceNumbersSolver,
     "trilogy": TrilogySolver,
+    "tripodsudoku": TripodSudokuSolver,
     "usotatami": UsotatamiSolver,
     "vectors": VectorsSolver,
     "wamazu": WamazuSolver,

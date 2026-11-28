@@ -25,3 +25,9 @@ Recherchez des modèles dans les nombres.
 Utilisez l'élimination pour exclure les nombres impossibles.
 
 Soyez patient et persévérant. Les puzzles de Sudoku peuvent être difficiles, mais ils sont également très satisfaisants à résoudre.
+
+## Tripod Sudoku
+
+Variante où les régions ne sont pas dessinées : seuls les sommets marqués sont donnés. Un sommet marqué est le point de rencontre de trois frontières de régions ; les autres sommets en ont au plus deux. Les régions reconstruites doivent être connexes et contenir chacune les chiffres de 1 à N une seule fois, comme dans le Jigsaw Sudoku.
+
+`TripodSudokuSolver(grid, tripod_points)` prend la grille de chiffres et un itérable de sommets `(row, column)` ou de `Position`.
