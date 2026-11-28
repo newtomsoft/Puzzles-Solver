@@ -104,6 +104,37 @@ class TripodSudokuSolverTests(TestCase):
 
         self.assertEqual(expected_regions, {frozenset(cells) for cells in actual_regions.values()})
 
+    def test_solution_carries_region_walls(self):
+        grid = Grid([
+            [4, _, 5, _, _],
+            [_, _, _, _, 3],
+            [_, _, _, _, _],
+            [1, _, _, _, _],
+            [_, _, 1, _, 4],
+        ])
+        tripod_points = {(0, 4), (1, 0), (2, 0), (2, 3), (3, 2), (3, 3), (4, 5), (5, 2)}
+        expected_walls = {
+            frozenset((Position(0, 0), Position(1, 0))),
+            frozenset((Position(0, 1), Position(1, 1))),
+            frozenset((Position(0, 2), Position(1, 2))),
+            frozenset((Position(0, 3), Position(0, 4))),
+            frozenset((Position(1, 0), Position(2, 0))),
+            frozenset((Position(1, 2), Position(1, 3))),
+            frozenset((Position(1, 3), Position(1, 4))),
+            frozenset((Position(1, 3), Position(2, 3))),
+            frozenset((Position(2, 0), Position(2, 1))),
+            frozenset((Position(2, 1), Position(3, 1))),
+            frozenset((Position(2, 2), Position(2, 3))),
+            frozenset((Position(2, 2), Position(3, 2))),
+            frozenset((Position(2, 3), Position(3, 3))),
+            frozenset((Position(3, 1), Position(3, 2))),
+            frozenset((Position(3, 3), Position(3, 4))),
+            frozenset((Position(3, 4), Position(4, 4))),
+            frozenset((Position(4, 1), Position(4, 2))),
+        }
+
+        self.assertEqual(expected_walls, TripodSudokuSolver(grid, tripod_points).get_solution().walls)
+
     def test_tripod_points_accept_position_objects(self):
         grid = Grid([
             [4, _, 5, _, _],
