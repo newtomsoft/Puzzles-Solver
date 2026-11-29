@@ -1,7 +1,4 @@
-import base64
 import json
-import zlib
-from urllib.parse import unquote, urlsplit
 
 from Solvers.Board.Grid import Grid
 from GridProviders.Penpa.PenpaMultipleSnakesGridProvider import PenpaMultipleSnakesGridProvider
@@ -10,23 +7,12 @@ from GridProviders.Penpa.PenpaMultipleSnakesGridProvider import PenpaMultipleSna
 class PenpaTripodSudokuGridProvider(PenpaMultipleSnakesGridProvider):
     @staticmethod
     def get_grid_from_url(url: str) -> tuple[Grid, list[tuple[int, int]]]:
-        parsed_url = urlsplit(url)
-        parameters = parsed_url.fragment or parsed_url.query
-        puzzle_data = dict(
-            parameter.split("=", 1)
-            for parameter in parameters.split("&")
-            if "=" in parameter
-        ).get("p")
-        if not puzzle_data:
-            raise ValueError("The Penpa+ URL does not contain puzzle data")
-
-        try:
-            compressed_data = base64.b64decode(unquote(puzzle_data))
-            data = zlib.decompress(compressed_data, wbits=-15).decode("utf-8")
-        except (ValueError, zlib.error, UnicodeDecodeError) as error:
-            raise ValueError("Could not decode puzzle data from the Penpa+ URL") from error
-
+        data = PenpaMultipleSnakesGridProvider.get_data_from_url(url)
         return PenpaTripodSudokuGridProvider.get_grid_from_data(data)
+
+    @staticmethod
+    def is_tripod_sudoku_url(url: str) -> bool:
+        return PenpaMultipleSnakesGridProvider.has_puzzle_title(url, "Tripod Sudoku")
 
     @staticmethod
     def get_grid_from_data(data: str) -> tuple[Grid, list[tuple[int, int]]]:

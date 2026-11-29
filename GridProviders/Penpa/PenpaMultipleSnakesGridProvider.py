@@ -1,5 +1,6 @@
 import base64
 import json
+import re
 import zlib
 from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
@@ -66,6 +67,11 @@ class PenpaMultipleSnakesGridProvider(PlaywrightGridProvider):
 
     @staticmethod
     def get_grid_from_url(url: str) -> tuple[Grid, list[int], list[int]]:
+        data = PenpaMultipleSnakesGridProvider.get_data_from_url(url)
+        return PenpaMultipleSnakesGridProvider.get_grid_from_data(data)
+
+    @staticmethod
+    def get_data_from_url(url: str) -> str:
         parsed_url = urlsplit(url)
         parameters = parsed_url.fragment or parsed_url.query
         puzzle_data = dict(
@@ -82,7 +88,23 @@ class PenpaMultipleSnakesGridProvider(PlaywrightGridProvider):
         except (ValueError, zlib.error, UnicodeDecodeError) as error:
             raise ValueError("Could not decode puzzle data from the Penpa+ URL") from error
 
-        return PenpaMultipleSnakesGridProvider.get_grid_from_data(data)
+        return data
+
+    @staticmethod
+    def has_puzzle_title(url: str, expected_title: str) -> bool:
+        try:
+            lines = PenpaMultipleSnakesGridProvider.get_data_from_url(url).splitlines()
+        except ValueError:
+            return False
+        if not lines:
+            return False
+
+        title_match = re.search(r"(?:^|,)Title:\s*(.*?)(?:,Author:|,,)", lines[0])
+        return title_match is not None and title_match.group(1).casefold().startswith(expected_title.casefold())
+
+    @staticmethod
+    def is_multiple_snakes_url(url: str) -> bool:
+        return PenpaMultipleSnakesGridProvider.has_puzzle_title(url, "Multiple Snakes")
 
     @staticmethod
     def get_grid_from_data(data: str) -> tuple[Grid, list[int], list[int]]:

@@ -19,4 +19,5 @@ def register():
         r"https?://swaroopg92\.github\.io/penpa-edit(?:/|[?#]|$).*",
         PenpaMultipleSnakesGridProvider,
         PenpaMultipleSnakesPlayer,
+        url_predicate=PenpaMultipleSnakesGridProvider.is_multiple_snakes_url,
     )(MultipleSnakesSolver)

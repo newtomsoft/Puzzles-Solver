@@ -15,3 +15,9 @@ def register():
         PenpaTripodSudokuGridProvider,
         PenpaTripodSudokuPlayer,
     )(TripodSudokuSolver)
+    GameRegistry.register(
+        r"https?://(?:www\.)?swaroopg92\.github\.io/penpa-edit(?:/|[?#]|$).*",
+        PenpaTripodSudokuGridProvider,
+        PenpaTripodSudokuPlayer,
+        url_predicate=PenpaTripodSudokuGridProvider.is_tripod_sudoku_url,
+    )(TripodSudokuSolver)
