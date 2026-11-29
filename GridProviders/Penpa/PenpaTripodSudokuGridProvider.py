@@ -1,18 +1,18 @@
 import json
 
 from Solvers.Board.Grid import Grid
-from GridProviders.Penpa.PenpaMultipleSnakesGridProvider import PenpaMultipleSnakesGridProvider
+from GridProviders.Penpa.PenpaGridProvider import PenpaGridProvider
 
 
-class PenpaTripodSudokuGridProvider(PenpaMultipleSnakesGridProvider):
+class PenpaTripodSudokuGridProvider(PenpaGridProvider):
     @staticmethod
     def get_grid_from_url(url: str) -> tuple[Grid, list[tuple[int, int]]]:
-        data = PenpaMultipleSnakesGridProvider.get_data_from_url(url)
+        data = PenpaGridProvider.get_data_from_url(url)
         return PenpaTripodSudokuGridProvider.get_grid_from_data(data)
 
     @staticmethod
     def is_tripod_sudoku_url(url: str) -> bool:
-        return PenpaMultipleSnakesGridProvider.has_puzzle_title(url, "Tripod Sudoku")
+        return PenpaGridProvider.has_puzzle_title(url, "Tripod Sudoku")
 
     @staticmethod
     def get_grid_from_data(data: str) -> tuple[Grid, list[tuple[int, int]]]:
@@ -31,7 +31,7 @@ class PenpaTripodSudokuGridProvider(PenpaMultipleSnakesGridProvider):
             raise ValueError("Could not find puzzle state in Penpa+ data")
 
         grid_matrix = [[-1 for _ in range(size)] for _ in range(size)]
-        for index, encoded_number in PenpaTripodSudokuGridProvider._layer_entries(state_line, "zN"):
+        for index, encoded_number in PenpaGridProvider.get_layer_entries(state_line, "zN"):
             number_data = json.loads(encoded_number)
             row, column = divmod(int(index), index_width)
             row -= 2
@@ -42,7 +42,7 @@ class PenpaTripodSudokuGridProvider(PenpaMultipleSnakesGridProvider):
 
         vertex_base = index_width * index_width
         tripod_points = []
-        for index, encoded_marker in PenpaTripodSudokuGridProvider._layer_entries(state_line, "zY"):
+        for index, encoded_marker in PenpaGridProvider.get_layer_entries(state_line, "zY"):
             marker = json.loads(encoded_marker)
             if len(marker) < 2 or not str(marker[1]).startswith("circle_"):
                 continue

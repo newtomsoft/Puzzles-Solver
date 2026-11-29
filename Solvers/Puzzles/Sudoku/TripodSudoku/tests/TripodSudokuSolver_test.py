@@ -4,30 +4,9 @@ from unittest import TestCase
 from Solvers.Board.Grid import Grid
 from Solvers.Board.Position import Position
 from Solvers.Puzzles.Sudoku.TripodSudoku.TripodSudokuSolver import TripodSudokuSolver
+from Solvers.Puzzles.Sudoku.TripodSudoku.tests.TripodSudokuTestUtils import regions_from_walls
 
 _ = -1
-
-
-def _regions_from_walls(walls, rows_number, columns_number):
-    remaining = {(r, c) for r in range(rows_number) for c in range(columns_number)}
-    barriers = {tuple(sorted((position.r, position.c) for position in wall)) for wall in walls}
-    regions = []
-
-    while remaining:
-        start = next(iter(remaining))
-        remaining.remove(start)
-        stack = [start]
-        region = set()
-        while stack:
-            row, column = stack.pop()
-            region.add((row, column))
-            for neighbor in ((row + 1, column), (row - 1, column), (row, column + 1), (row, column - 1)):
-                if neighbor in remaining and tuple(sorted(((row, column), neighbor))) not in barriers:
-                    remaining.remove(neighbor)
-                    stack.append(neighbor)
-        regions.append(frozenset(region))
-
-    return regions
 
 
 class TripodSudokuSolverTests(TestCase):
@@ -128,7 +107,7 @@ class TripodSudokuSolverTests(TestCase):
         }
         solution, walls = TripodSudokuSolver(grid, tripod_points).get_solution()
 
-        self.assertEqual(expected_regions, set(_regions_from_walls(walls, solution.rows_number, solution.columns_number)))
+        self.assertEqual(expected_regions, set(regions_from_walls(walls, solution.rows_number, solution.columns_number)))
 
     def test_solution_returns_region_walls(self):
         grid = Grid([

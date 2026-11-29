@@ -5,6 +5,7 @@ from unittest import TestCase
 from Solvers.Board.Grid import Grid
 from GridProviders.Penpa.PenpaTripodSudokuGridProvider import PenpaTripodSudokuGridProvider
 from Solvers.Puzzles.Sudoku.TripodSudoku.TripodSudokuSolver import TripodSudokuSolver
+from Solvers.Puzzles.Sudoku.TripodSudoku.tests.TripodSudokuTestUtils import regions_from_walls
 
 _SORTED_PUZZLES_GRIDS = [
     (
@@ -82,28 +83,6 @@ def _wall_keys(walls):
     }
 
 
-def _regions_from_walls(walls, rows_number, columns_number):
-    remaining = {(r, c) for r in range(rows_number) for c in range(columns_number)}
-    barriers = {tuple(sorted((position.r, position.c) for position in wall)) for wall in walls}
-    regions = []
-
-    while remaining:
-        start = next(iter(remaining))
-        remaining.remove(start)
-        stack = [start]
-        region = set()
-        while stack:
-            row, column = stack.pop()
-            region.add((row, column))
-            for neighbor in ((row + 1, column), (row - 1, column), (row, column + 1), (row, column - 1)):
-                if neighbor in remaining and tuple(sorted(((row, column), neighbor))) not in barriers:
-                    remaining.remove(neighbor)
-                    stack.append(neighbor)
-        regions.append(frozenset(region))
-
-    return regions
-
-
 def _is_connected(cells):
     remaining = set(cells)
     if not remaining:
@@ -169,7 +148,7 @@ class PenpaTripodSudokuGridProviderTests(TestCase):
                 solution, walls = game.get_solution()
 
                 self.assertEqual(set(expected_walls), _wall_keys(walls))
-                regions = _regions_from_walls(walls, solution.rows_number, solution.columns_number)
+                regions = regions_from_walls(walls, solution.rows_number, solution.columns_number)
                 self.assertEqual(6, len(regions))
                 for cells in regions:
                     self.assertEqual(6, len(cells))
