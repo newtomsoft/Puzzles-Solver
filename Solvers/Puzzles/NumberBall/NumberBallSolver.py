@@ -34,11 +34,13 @@ class NumberBallSolver(GameSolver):
 
         status = self._solver.solve(self._model)
         if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-            self._previous_solution = self._build_solution()
-            return self._previous_solution
+            solution = self._build_solution()
+            self._previous_solution = solution
+            return solution
 
-        self._previous_solution = Grid.empty()
-        return self._previous_solution
+        empty_solution = Grid.empty()
+        self._previous_solution = empty_solution
+        return empty_solution
 
     def get_other_solution(self) -> Grid:
         if self._previous_solution is None:
