@@ -9,11 +9,15 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")
 
 from Run.GameComponentFactory import GameComponentFactory
 from Run.GameRegistry import GameRegistry
+from GridPlayers.Penpa.PenpaLinesweeperPlayer import PenpaLinesweeperPlayer
+from GridProviders.PlaywrightGridProvider import PlaywrightGridProvider
+from GridProviders.Penpa.PenpaLinesweeperGridProvider import PenpaLinesweeperGridProvider
 from GridProviders.Penpa.PenpaMultipleSnakesGridProvider import PenpaMultipleSnakesGridProvider
 from GridProviders.Penpa.PenpaTripodSudokuGridProvider import PenpaTripodSudokuGridProvider
 from GridProviders.PuzzLink.PuzzLinkAyeheyaGridProvider import PuzzLinkAyeheyaGridProvider
 from GridProviders.PuzzLink.PuzzLinkRomaGridProvider import PuzzLinkRomaGridProvider
 from Solvers.Puzzles.MultipleSnakes.MultipleSnakesSolver import MultipleSnakesSolver
+from Solvers.Puzzles.Linesweeper.LinesweeperSolver import LinesweeperSolver
 from Solvers.Puzzles.Sudoku.TripodSudoku.TripodSudokuSolver import TripodSudokuSolver
 
 
@@ -25,6 +29,7 @@ def _penpa_url(title):
     return f"https://swaroopg92.github.io/penpa-edit/#m=solve&p={puzzle_data}"
 
 
+# noinspection HttpUrlsUsage
 class GameRegistryNormalizationTests(unittest.TestCase):
     def test_normalize_pzp_path(self):
         self.assertEqual(
@@ -56,6 +61,7 @@ class GameRegistryNormalizationTests(unittest.TestCase):
         self.assertEqual(url, GameRegistry.normalize_url(url))
 
 
+# noinspection HttpUrlsUsage
 class GameRegistryRoutingTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -84,14 +90,22 @@ class GameRegistryRoutingTests(unittest.TestCase):
         self.assertIs(solver, MultipleSnakesSolver)
         self.assertIs(provider, PenpaMultipleSnakesGridProvider)
 
+    def test_penpa_linesweeper_url_routes_to_linesweeper(self):
+        solver, provider, player = GameRegistry.get_components_for_url(_penpa_url("Linesweeper [LINE-5-010P]"))
+
+        self.assertIs(solver, LinesweeperSolver)
+        self.assertIs(provider, PenpaLinesweeperGridProvider)
+        self.assertIs(player, PenpaLinesweeperPlayer)
+
 
 class GameComponentFactoryNormalizationTests(unittest.IsolatedAsyncioTestCase):
-    @patch('GridProviders.PuzzLink.PuzzLinkRomaGridProvider.PuzzLinkRomaGridProvider.get_grid', new_callable=AsyncMock)
+    # noinspection HttpUrlsUsage
+    @patch.object(PlaywrightGridProvider, 'get_grid', new_callable=AsyncMock)
     async def test_factory_feeds_normalized_url_to_grid_provider(self, mock_get_grid):
         mock_get_grid.return_value = ('grid_data', None, None)
         factory = GameComponentFactory()
         _, _, _, _, _ = await factory.create_components_from_url('http://pzv.jp/p?roma/3/3/70og4a322c5')
-        self.assertEqual('https://puzz.link/p?roma/3/3/70og4a322c5', mock_get_grid.await_args.args[0])
+        mock_get_grid.assert_awaited_once_with('https://puzz.link/p?roma/3/3/70og4a322c5')
 
 
 if __name__ == '__main__':
