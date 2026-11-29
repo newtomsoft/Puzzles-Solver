@@ -27,11 +27,13 @@ class TripodSudokuSolverTests(TestCase):
         ])
         game = TripodSudokuSolver(grid, tripod_points)
 
-        solution = game.get_solution()
-        other_solution = game.get_other_solution()
+        solution, walls = game.get_solution()
+        other_solution, other_walls = game.get_other_solution()
 
         self.assertEqual(expected_solution, solution)
+        self.assertEqual(17, len(walls))
         self.assertTrue(other_solution.is_empty())
+        self.assertEqual(set(), other_walls)
 
     def test_solution_6x6(self):
         grid = Grid([
@@ -53,11 +55,13 @@ class TripodSudokuSolverTests(TestCase):
         ])
         game = TripodSudokuSolver(grid, tripod_points)
 
-        solution = game.get_solution()
-        other_solution = game.get_other_solution()
+        solution, walls = game.get_solution()
+        other_solution, other_walls = game.get_other_solution()
 
         self.assertEqual(expected_solution, solution)
+        self.assertEqual(30, len(walls))
         self.assertTrue(other_solution.is_empty())
+        self.assertEqual(set(), other_walls)
 
     def test_solution_9x9(self):
         grid = Grid([
@@ -79,7 +83,10 @@ class TripodSudokuSolverTests(TestCase):
             [(r + c) % 9 + 1 for c in range(9)] for r in range(9)
         ])
 
-        self.assertEqual(expected_solution, TripodSudokuSolver(grid, tripod_points).get_solution())
+        solution, walls = TripodSudokuSolver(grid, tripod_points).get_solution()
+
+        self.assertEqual(expected_solution, solution)
+        self.assertTrue(walls)
 
     def test_region_solution(self):
         grid = Grid([
@@ -104,7 +111,7 @@ class TripodSudokuSolverTests(TestCase):
 
         self.assertEqual(expected_regions, {frozenset(cells) for cells in actual_regions.values()})
 
-    def test_solution_carries_region_walls(self):
+    def test_solution_returns_region_walls(self):
         grid = Grid([
             [4, _, 5, _, _],
             [_, _, _, _, 3],
@@ -133,7 +140,9 @@ class TripodSudokuSolverTests(TestCase):
             frozenset((Position(4, 1), Position(4, 2))),
         }
 
-        self.assertEqual(expected_walls, TripodSudokuSolver(grid, tripod_points).get_solution().walls)
+        solution, walls = TripodSudokuSolver(grid, tripod_points).get_solution()
+
+        self.assertEqual(expected_walls, walls)
 
     def test_tripod_points_accept_position_objects(self):
         grid = Grid([
@@ -152,7 +161,10 @@ class TripodSudokuSolverTests(TestCase):
             [3, 2, 1, 5, 4],
         ])
 
-        self.assertEqual(expected_solution, TripodSudokuSolver(grid, tripod_points).get_solution())
+        solution, walls = TripodSudokuSolver(grid, tripod_points).get_solution()
+
+        self.assertEqual(expected_solution, solution)
+        self.assertTrue(walls)
 
     def test_tripod_point_outside_grid(self):
         grid = Grid([[_, _], [_, _]])
@@ -178,7 +190,10 @@ class TripodSudokuSolverTests(TestCase):
         ])
         tripod_points = {(r, c) for r in range(4) for c in range(4) if (r, c) not in {(0, 0), (0, 3), (3, 0), (3, 3)}}
 
-        self.assertTrue(TripodSudokuSolver(grid, tripod_points).get_solution().is_empty())
+        solution, walls = TripodSudokuSolver(grid, tripod_points).get_solution()
+
+        self.assertTrue(solution.is_empty())
+        self.assertEqual(set(), walls)
 
 
 if __name__ == '__main__':

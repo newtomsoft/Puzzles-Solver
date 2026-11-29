@@ -71,11 +71,11 @@ class SudokuBaseSolver(GameSolver):
 
     def get_other_solution(self):
         if self._previous_solution is None:
-            return self.get_solution()
+            return SudokuBaseSolver.get_solution(self)
 
         previous = self._previous_solution
 
-        solution = self.get_solution()
+        solution = SudokuBaseSolver.get_solution(self)
         if solution.is_empty():
             return solution
 

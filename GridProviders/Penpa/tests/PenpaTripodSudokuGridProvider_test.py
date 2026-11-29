@@ -73,12 +73,12 @@ def _build_url(clues, dots, size=6):
     return f"https://swaroopg92.github.io/penpa-edit/#m=solve&p={puzzle_data}"
 
 
-def _wall_keys(solution):
+def _wall_keys(walls):
     return {
         tuple(coordinate
               for position in sorted(wall, key=lambda item: (item.r, item.c))
               for coordinate in (position.r, position.c))
-        for wall in solution.walls
+        for wall in walls
     }
 
 
@@ -137,10 +137,13 @@ class PenpaTripodSudokuGridProviderTests(TestCase):
                 grid, tripod_points = PenpaTripodSudokuGridProvider.get_grid_from_url(_build_url(clues, dots))
                 game = TripodSudokuSolver(grid, tripod_points)
 
-                solution = game.get_solution()
+                solution, walls = game.get_solution()
+                other_solution, other_walls = game.get_other_solution()
 
                 self.assertFalse(solution.is_empty())
-                self.assertTrue(game.get_other_solution().is_empty())
+                self.assertTrue(walls)
+                self.assertTrue(other_solution.is_empty())
+                self.assertEqual(set(), other_walls)
 
     def test_regions_match_official_solutions(self):
         for name, clues, dots, _, expected_walls in _SORTED_PUZZLES_GRIDS:
@@ -148,9 +151,9 @@ class PenpaTripodSudokuGridProviderTests(TestCase):
                 grid, tripod_points = PenpaTripodSudokuGridProvider.get_grid_from_url(_build_url(clues, dots))
                 game = TripodSudokuSolver(grid, tripod_points)
 
-                solution = game.get_solution()
+                solution, walls = game.get_solution()
 
-                self.assertEqual(set(expected_walls), _wall_keys(solution))
+                self.assertEqual(set(expected_walls), _wall_keys(walls))
                 regions = list(_region_cells(game))
                 self.assertEqual(6, len(regions))
                 for cells in regions:

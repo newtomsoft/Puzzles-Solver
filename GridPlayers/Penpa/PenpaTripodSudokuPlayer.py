@@ -1,4 +1,5 @@
 from Solvers.Board.Grid import Grid
+from Solvers.Board.Position import Position
 from GridPlayers.Base.PlaywrightPlayer import PlaywrightPlayer
 from GridProviders.Penpa.PenpaTripodSudokuGridProvider import PenpaTripodSudokuGridProvider
 
@@ -6,7 +7,8 @@ from GridProviders.Penpa.PenpaTripodSudokuGridProvider import PenpaTripodSudokuG
 class PenpaTripodSudokuPlayer(PlaywrightPlayer):
     game_name = "tripodsudoku"
 
-    async def play(self, solution: Grid):
+    async def play(self, solution: tuple[Grid, set[frozenset[Position]]]):
+        numbers, walls = solution
         page = self.browser.pages[0]
         video, rectangle = await self._get_data_video_viewport(page)
         await page.wait_for_selector("#canvas")
@@ -15,10 +17,10 @@ class PenpaTripodSudokuPlayer(PlaywrightPlayer):
 
         await page.evaluate("() => pu.mode_set('lineE')")
         canvas_box = await self._get_canvas_box(page)
-        cell_width = canvas_box["width"] / (solution.columns_number + 1)
-        cell_height = canvas_box["height"] / (solution.rows_number + 1)
+        cell_width = canvas_box["width"] / (numbers.columns_number + 1)
+        cell_height = canvas_box["height"] / (numbers.rows_number + 1)
 
-        for wall in solution.walls:
+        for wall in walls:
             first, second = sorted(wall, key=lambda position: (position.r, position.c))
             if first.r == second.r:
                 x = canvas_box["x"] + (first.c + 1.5) * cell_width
@@ -41,9 +43,9 @@ class PenpaTripodSudokuPlayer(PlaywrightPlayer):
 
         await page.evaluate("() => pu.mode_set('number')")
         canvas_box = await self._get_canvas_box(page)
-        cell_width = canvas_box["width"] / (solution.columns_number + 1)
-        cell_height = canvas_box["height"] / (solution.rows_number + 1)
-        for position, value in solution:
+        cell_width = canvas_box["width"] / (numbers.columns_number + 1)
+        cell_height = canvas_box["height"] / (numbers.rows_number + 1)
+        for position, value in numbers:
             if value and puzzle_grid[position] == -1:
                 x = canvas_box["x"] + (position.c + 1) * cell_width
                 y = canvas_box["y"] + (position.r + 1) * cell_height

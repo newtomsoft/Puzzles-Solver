@@ -30,6 +30,6 @@ Soyez patient et persévérant. Les puzzles de Sudoku peuvent être difficiles, 
 
 Variante où les régions ne sont pas dessinées : seuls les sommets marqués sont donnés. Un sommet marqué est le point de rencontre de trois frontières de régions ; les autres sommets en ont au plus deux. Les régions reconstruites doivent être connexes et contenir chacune les chiffres de 1 à N une seule fois, comme dans le Jigsaw Sudoku.
 
-`TripodSudokuSolver(grid, tripod_points)` prend la grille de chiffres et un itérable de sommets `(row, column)` ou de `Position`. `get_solution()` renvoie une `Grid` dont les `walls` sont les bords des régions ; `get_region_solution()` renvoie les régions reconstruites.
+`TripodSudokuSolver(grid, tripod_points)` prend la grille de chiffres et un itérable de sommets `(row, column)` ou de `Position`. `get_solution()` renvoie le tuple `(grille de chiffres, bords des régions)` ; `get_region_solution()` renvoie la grille des identifiants de régions.
 
-Les liens SortedPuzzles `tripod-sudoku-tsud-*` et leurs redirections Penpa+ `tinyurl.com/TSUD-*` sont pris en charge par `PenpaTripodSudokuGridProvider` et `PenpaTripodSudokuPlayer` : le player trace les frontières lues dans `solution.walls`, puis saisit les chiffres manquants.
+Les liens SortedPuzzles `tripod-sudoku-tsud-*` et leurs redirections Penpa+ `tinyurl.com/TSUD-*` sont pris en charge par `PenpaTripodSudokuGridProvider` et `PenpaTripodSudokuPlayer` : le player trace les frontières reçues dans le tuple de solution, puis saisit les chiffres manquants.
