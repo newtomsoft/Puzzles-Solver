@@ -22,6 +22,11 @@ dependencies = [
     "rebrowser-playwright==1.64.102",
     "configparser==7.3.0",
     "flask-cors==6.0.5",
+    "moviepy>=2.2.1",
+    "beautifulsoup4>=4.15.0",
+    "playwright>=1.65.2",
+    "puzzlekit>=0.4.0",
+    "requests>=2.34.2",
 ]
 
 [project.optional-dependencies]
