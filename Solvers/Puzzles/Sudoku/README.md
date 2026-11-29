@@ -33,3 +33,9 @@ Variante où les régions ne sont pas dessinées : seuls les sommets marqués so
 `TripodSudokuSolver(grid, tripod_points)` prend la grille de chiffres et un itérable de sommets `(row, column)` ou de `Position`. `get_solution()` renvoie le tuple `(grille de chiffres, bords des régions)` ; les régions se déduisent des bords.
 
 Les liens SortedPuzzles `tripod-sudoku-tsud-*` et leurs redirections Penpa+ `tinyurl.com/TSUD-*` sont pris en charge par `PenpaTripodSudokuGridProvider` et `PenpaTripodSudokuPlayer` : le player trace les frontières reçues dans le tuple de solution, puis saisit les chiffres manquants.
+
+## Vudoku
+
+Variante arithmétique du Sudoku : en plus des contraintes classiques ligne/colonne/sous-carré, chaque marqueur « V » porte sur trois cases. L'une des trois valeurs doit être la somme des deux autres (ce qui couvre aussi le cas où le sommet du V vaut la différence des deux extrémités).
+
+`VudokuSolver(grid, triplets)` prend la grille de chiffres et un itérable de triplets de coordonnées `(row, column)` ou de `Position`. Chaque triplet contient exactement trois coordonnées distinctes, dans la grille et hors cases « outside ». `get_solution()` renvoie la grille de chiffres. Le solveur est enregistré sous le nom `vudoku` dans `Solvers/registry.py` (`solve("vudoku", grid, triplets=...)`).
