@@ -216,6 +216,21 @@ class MultipleSnakesSolverTests(TestCase):
         other_solution = solver.get_other_solution()
         self.assertIn(expected, (solution, other_solution))
 
+    def _assert_forced_solution(self, endpoints, row_sums, column_sums, expected, is_valid: bool):
+        solver = MultipleSnakesSolver(endpoints, row_sums, column_sums)
+        solver._add_constraints()
+
+        grid_vars = solver._grid_vars
+        assert grid_vars is not None
+        for position, value in expected:
+            solver._model.add(grid_vars[position] == value)
+
+        solution = solver._compute_solution()
+        if is_valid:
+            self.assertEqual(expected, solution)
+        else:
+            self.assertTrue(solution.is_empty())
+
     def test_msnk_3_003p(self):
         self._assert_solution_for_example("MSNK-3-003P")
 
@@ -236,6 +251,24 @@ class MultipleSnakesSolverTests(TestCase):
 
     def test_msnk_3_013p(self):
         self._assert_solution_for_example("MSNK-3-013P")
+
+    def test_rejects_two_diagonal_cells_without_orthogonal_connection(self):
+        self._assert_forced_solution(
+            grid("····", "■···", "····", "··■·"),
+            [3, 3, 2, 1],
+            [1, 2, 3, 3],
+            grid("·■■■", "■■·■", "··■■", "··■·"),
+            False,
+        )
+
+    def test_allows_three_diagonal_block_cells_as_a_turn(self):
+        self._assert_forced_solution(
+            grid("■···", "····", "····", "···■"),
+            [1, 3, 1, 2],
+            [2, 1, 3, 1],
+            grid("■···", "■■■·", "··■·", "··■■"),
+            True,
+        )
 
     def test_requires_an_even_number_of_endpoints(self):
         with self.assertRaises(ValueError):

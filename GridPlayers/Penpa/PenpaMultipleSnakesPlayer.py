@@ -1,4 +1,5 @@
 from Solvers.Board.Grid import Grid
+from GridPlayers.Base.PlayStatus import PlayStatus
 from GridPlayers.Base.PlaywrightPlayer import PlaywrightPlayer
 from GridProviders.Penpa.PenpaMultipleSnakesGridProvider import PenpaMultipleSnakesGridProvider
 
@@ -6,7 +7,7 @@ from GridProviders.Penpa.PenpaMultipleSnakesGridProvider import PenpaMultipleSna
 class PenpaMultipleSnakesPlayer(PlaywrightPlayer):
     game_name = "multiple-snakes"
 
-    async def play(self, solution: Grid):
+    async def play(self, solution: Grid) -> PlayStatus:
         page = self.browser.pages[0]
         video, rectangle = await self._get_data_video_viewport(page)
         await page.wait_for_selector("#canvas")
@@ -27,3 +28,4 @@ class PenpaMultipleSnakesPlayer(PlaywrightPlayer):
 
         await self.close()
         await self._process_video(video, rectangle)
+        return PlayStatus.SUCCESS

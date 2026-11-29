@@ -80,6 +80,7 @@ class MultipleSnakesSolver(GameSolver):
         self._add_cell_assignment_constraints()
         self._add_row_and_column_sum_constraints()
         self._add_non_touching_constraints()
+        self._add_diagonal_touching_constraints()
         self._add_path_constraints()
 
     def _add_cell_assignment_constraints(self):
@@ -134,6 +135,18 @@ class MultipleSnakesSolver(GameSolver):
                                 self._model.add(
                                     self._snake_vars[snake][r][c] + self._snake_vars[other_snake][nr][nc] <= 1
                                 )
+
+    def _add_diagonal_touching_constraints(self):
+        grid_vars = self._grid_vars
+        assert grid_vars is not None
+        for r in range(self.rows_number - 1):
+            for c in range(self.columns_number - 1):
+                top_left = grid_vars[r][c]
+                top_right = grid_vars[r][c + 1]
+                bottom_left = grid_vars[r + 1][c]
+                bottom_right = grid_vars[r + 1][c + 1]
+                self._model.add(top_left + bottom_right <= 1 + top_right + bottom_left)
+                self._model.add(top_right + bottom_left <= 1 + top_left + bottom_right)
 
     def _add_path_constraints(self):
         endpoint_set = set(self._endpoint_positions)
