@@ -82,11 +82,26 @@ def _wall_keys(walls):
     }
 
 
-def _region_cells(game):
-    regions = {}
-    for position, region in game.get_region_solution():
-        regions.setdefault(region, set()).add((position.r, position.c))
-    return regions.values()
+def _regions_from_walls(walls, rows_number, columns_number):
+    remaining = {(r, c) for r in range(rows_number) for c in range(columns_number)}
+    barriers = {tuple(sorted((position.r, position.c) for position in wall)) for wall in walls}
+    regions = []
+
+    while remaining:
+        start = next(iter(remaining))
+        remaining.remove(start)
+        stack = [start]
+        region = set()
+        while stack:
+            row, column = stack.pop()
+            region.add((row, column))
+            for neighbor in ((row + 1, column), (row - 1, column), (row, column + 1), (row, column - 1)):
+                if neighbor in remaining and tuple(sorted(((row, column), neighbor))) not in barriers:
+                    remaining.remove(neighbor)
+                    stack.append(neighbor)
+        regions.append(frozenset(region))
+
+    return regions
 
 
 def _is_connected(cells):
@@ -154,7 +169,7 @@ class PenpaTripodSudokuGridProviderTests(TestCase):
                 solution, walls = game.get_solution()
 
                 self.assertEqual(set(expected_walls), _wall_keys(walls))
-                regions = list(_region_cells(game))
+                regions = _regions_from_walls(walls, solution.rows_number, solution.columns_number)
                 self.assertEqual(6, len(regions))
                 for cells in regions:
                     self.assertEqual(6, len(cells))

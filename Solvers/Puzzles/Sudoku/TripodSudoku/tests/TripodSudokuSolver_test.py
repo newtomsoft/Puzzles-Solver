@@ -8,6 +8,28 @@ from Solvers.Puzzles.Sudoku.TripodSudoku.TripodSudokuSolver import TripodSudokuS
 _ = -1
 
 
+def _regions_from_walls(walls, rows_number, columns_number):
+    remaining = {(r, c) for r in range(rows_number) for c in range(columns_number)}
+    barriers = {tuple(sorted((position.r, position.c) for position in wall)) for wall in walls}
+    regions = []
+
+    while remaining:
+        start = next(iter(remaining))
+        remaining.remove(start)
+        stack = [start]
+        region = set()
+        while stack:
+            row, column = stack.pop()
+            region.add((row, column))
+            for neighbor in ((row + 1, column), (row - 1, column), (row, column + 1), (row, column - 1)):
+                if neighbor in remaining and tuple(sorted(((row, column), neighbor))) not in barriers:
+                    remaining.remove(neighbor)
+                    stack.append(neighbor)
+        regions.append(frozenset(region))
+
+    return regions
+
+
 class TripodSudokuSolverTests(TestCase):
     def test_solution_5x5(self):
         grid = Grid([
@@ -88,7 +110,7 @@ class TripodSudokuSolverTests(TestCase):
         self.assertEqual(expected_solution, solution)
         self.assertTrue(walls)
 
-    def test_region_solution(self):
+    def test_solution_regions(self):
         grid = Grid([
             [4, _, 5, _, _],
             [_, _, _, _, 3],
@@ -104,12 +126,9 @@ class TripodSudokuSolverTests(TestCase):
             frozenset({(2, 0), (3, 0), (3, 1), (4, 0), (4, 1)}),
             frozenset({(3, 2), (3, 3), (4, 2), (4, 3), (4, 4)}),
         }
-        regions = TripodSudokuSolver(grid, tripod_points).get_region_solution()
-        actual_regions = {}
-        for position, region in regions:
-            actual_regions.setdefault(region, set()).add((position.r, position.c))
+        solution, walls = TripodSudokuSolver(grid, tripod_points).get_solution()
 
-        self.assertEqual(expected_regions, {frozenset(cells) for cells in actual_regions.values()})
+        self.assertEqual(expected_regions, set(_regions_from_walls(walls, solution.rows_number, solution.columns_number)))
 
     def test_solution_returns_region_walls(self):
         grid = Grid([

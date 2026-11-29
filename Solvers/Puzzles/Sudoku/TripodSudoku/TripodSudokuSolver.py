@@ -49,14 +49,6 @@ class TripodSudokuSolver(SudokuBaseSolver):
             return solution, set()
         return solution, self._region_walls()
 
-    def get_region_solution(self) -> Grid:
-        if self._region_vars is None:
-            self.get_solution()
-        return Grid([
-            [self._solver.value(variable) for variable in row]
-            for row in self._region_vars.matrix
-        ])
-
     def _region_walls(self) -> set[frozenset[Position]]:
         return {
             frozenset((first, second))
