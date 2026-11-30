@@ -24,10 +24,10 @@ class VudokuSolverTests(TestCase):
             [_, _, _, _, 8, _, _, 7, 9],
         ])
         triplets = [
-            ((0, 6), (1, 5), (1, 7)),
-            ((2, 3), (3, 2), (3, 4)),
-            ((4, 4), (5, 3), (5, 5)),
-            ((6, 3), (5, 2), (5, 4)),
+            ((0, 1), (0, 2), (1, 1)),
+            ((2, 3), (2, 4), (3, 3)),
+            ((4, 4), (4, 5), (5, 4)),
+            ((6, 4), (7, 3), (7, 4)),
         ]
         expected_solution = Grid([
             [5, 3, 4, 6, 7, 8, 9, 1, 2],
@@ -56,9 +56,9 @@ class VudokuSolverTests(TestCase):
             [_, _, _, _],
         ])
         triplets = [
-            ((0, 0), (0, 1), (0, 2)),
             ((0, 0), (0, 1), (1, 0)),
-            ((0, 2), (1, 1), (3, 2)),
+            ((0, 2), (0, 3), (1, 3)),
+            ((1, 2), (1, 3), (2, 3)),
         ]
         expected_solution = Grid([
             [1, 2, 3, 4],
@@ -78,9 +78,9 @@ class VudokuSolverTests(TestCase):
             [_, _, _, _],
         ])
         triplets = [
-            (Position(0, 0), Position(0, 1), Position(0, 2)),
             (Position(0, 0), Position(0, 1), Position(1, 0)),
-            (Position(0, 2), Position(1, 1), Position(3, 2)),
+            (Position(0, 2), Position(0, 3), Position(1, 3)),
+            (Position(1, 2), Position(1, 3), Position(2, 3)),
         ]
         expected_solution = Grid([
             [1, 2, 3, 4],
@@ -95,13 +95,21 @@ class VudokuSolverTests(TestCase):
     def test_inconsistent_triplet_returns_empty_grid(self):
         grid = Grid([
             [1, 2, _, _],
-            [_, _, 4, _],
+            [4, _, _, _],
             [_, _, _, _],
             [_, _, _, _],
         ])
-        game = VudokuSolver(grid, [((0, 0), (0, 1), (1, 2))])
+        game = VudokuSolver(grid, [((0, 0), (0, 1), (1, 0))])
 
         self.assertTrue(game.get_solution().is_empty())
+
+    def test_triplet_must_be_in_same_2x2_square(self):
+        grid = Grid([[-1] * 4 for _ in range(4)])
+
+        with self.assertRaises(ValueError) as context:
+            VudokuSolver(grid, [((0, 0), (0, 1), (0, 2))])
+
+        self.assertEqual("A Vudoku triplet must be in the same 2x2 square", str(context.exception))
 
     def test_triplet_must_have_three_coordinates(self):
         grid = Grid([[-1] * 4 for row in range(4)])
@@ -120,10 +128,10 @@ class VudokuSolverTests(TestCase):
         self.assertEqual("A Vudoku triplet cannot repeat a coordinate", str(context.exception))
 
     def test_coordinate_must_be_inside_the_grid(self):
-        grid = Grid([[-1] * 4 for row in range(4)])
+        grid = Grid([[-1] * 4 for _ in range(4)])
 
         with self.assertRaises(ValueError) as context:
-            VudokuSolver(grid, [((0, 0), (0, 1), (4, 2))])
+            VudokuSolver(grid, [((3, 3), (3, 4), (4, 3))])
 
         self.assertEqual("Vudoku coordinates must be inside the grid", str(context.exception))
 
@@ -137,7 +145,7 @@ class VudokuSolverTests(TestCase):
         grid.set_value(Position(0, 0), GameSolver.cell_outside)
 
         with self.assertRaises(ValueError) as context:
-            VudokuSolver(grid, [((0, 0), (0, 1), (0, 2))])
+            VudokuSolver(grid, [((0, 0), (0, 1), (1, 0))])
 
         self.assertEqual("Vudoku coordinates cannot be outside cells", str(context.exception))
 

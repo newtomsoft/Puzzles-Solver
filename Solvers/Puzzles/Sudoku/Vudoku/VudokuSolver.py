@@ -39,6 +39,10 @@ class VudokuSolver(SudokuBaseSolver):
         for triplet in self._triplets:
             if len(set(triplet)) != 3:
                 raise ValueError("A Vudoku triplet cannot repeat a coordinate")
+            rows = {row for row, _ in triplet}
+            columns = {column for _, column in triplet}
+            if len(rows) != 2 or len(columns) != 2 or max(rows) - min(rows) != 1 or max(columns) - min(columns) != 1:
+                raise ValueError("A Vudoku triplet must be in the same 2x2 square")
             for row, column in triplet:
                 if not (0 <= row < self.rows_number and 0 <= column < self.columns_number):
                     raise ValueError("Vudoku coordinates must be inside the grid")
