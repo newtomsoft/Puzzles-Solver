@@ -122,14 +122,27 @@ class PenpaGridProvider(PlaywrightGridProvider):
             if key_end < 0:
                 break
 
-            value_start = state_line.find("[", key_end + 1, layer_end)
-            if value_start < 0:
-                break
-            value_end = state_line.find("]", value_start + 1, layer_end)
-            if value_end < 0:
+            value_separator = state_line.find(":", key_end + 1, layer_end)
+            if value_separator < 0:
                 break
 
-            entries.append((state_line[key_start + 1:key_end], state_line[value_start:value_end + 1]))
-            cursor = value_end + 1
+            value_start = value_separator + 1
+            while value_start < layer_end and state_line[value_start].isspace():
+                value_start += 1
+            if value_start >= layer_end:
+                break
+
+            if state_line[value_start] == "[":
+                value_end = state_line.find("]", value_start + 1, layer_end)
+                if value_end < 0:
+                    break
+                value_end += 1
+            else:
+                value_end = state_line.find(",", value_start, layer_end)
+                if value_end < 0:
+                    value_end = layer_end
+
+            entries.append((state_line[key_start + 1:key_end], state_line[value_start:value_end].strip()))
+            cursor = value_end + (state_line[value_end:value_end + 1] == ",")
 
         return entries
