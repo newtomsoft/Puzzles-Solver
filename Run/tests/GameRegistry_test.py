@@ -18,7 +18,10 @@ from GridProviders.Penpa.PenpaMultipleSnakesGridProvider import PenpaMultipleSna
 from GridProviders.Penpa.PenpaTripodSudokuGridProvider import PenpaTripodSudokuGridProvider
 from GridProviders.PuzzLink.PuzzLinkAyeheyaGridProvider import PuzzLinkAyeheyaGridProvider
 from GridProviders.PuzzLink.PuzzLinkRomaGridProvider import PuzzLinkRomaGridProvider
+from GridProviders.PuzzLink.PuzzLinkSlashPackGridProvider import PuzzLinkSlashPackGridProvider
+from GridPlayers.PuzzLink.PuzzLinkSlashPackPlayer import PuzzLinkSlashPackPlayer
 from Solvers.Puzzles.MultipleSnakes.MultipleSnakesSolver import MultipleSnakesSolver
+from Solvers.Puzzles.SlashPack.SlashPackSolver import SlashPackSolver
 from Solvers.Puzzles.Linesweeper.LinesweeperSolver import LinesweeperSolver
 from Solvers.Puzzles.Eulero.EuleroSolver import EuleroSolver
 from Solvers.Puzzles.Sudoku.TripodSudoku.TripodSudokuSolver import TripodSudokuSolver
@@ -80,6 +83,15 @@ class GameRegistryRoutingTests(unittest.TestCase):
             'http://pzv.jp/p.html?ayeheya/11/11/j7j1j1h1hi0i0i0i0papap0v003o03vvs000003vu000g3q3g3j'
         )
         self.assertIs(provider, PuzzLinkAyeheyaGridProvider)
+
+    def test_puzzlink_slashpack_url_routes_to_slashpack(self):
+        solver, provider, player = GameRegistry.get_components_for_url(
+            'https://puzz.link/p?slashpack/10/10/h41g1h4h26g7g2g5k6j1h3h4g3k5g5g5i3i2g2g7i4i4i7g1h7k32h1g3g7g6g5h6g6'
+        )
+
+        self.assertIs(solver, SlashPackSolver)
+        self.assertIs(provider, PuzzLinkSlashPackGridProvider)
+        self.assertIs(player, PuzzLinkSlashPackPlayer)
 
     def test_penpa_tripod_sudoku_url_routes_to_tripod_sudoku(self):
         solver, provider, _ = GameRegistry.get_components_for_url(_penpa_url("Tripod Sudoku [TSUD-3-013P]"))

@@ -18,3 +18,14 @@ Tracer des diagonales au centre de certaines cases pour diviser la grille en ré
 - **Connexité** : un flot entier par région garantit que toutes les cellules d'une même étiquette forment une seule composante connexe.
 
 Le solveur est basé sur OR-Tools CP-SAT (`cp_model`). Il renvoie une `Grid` de `SlashPackCellType`.
+
+## Support puzz.link
+
+- `GridProviders/PuzzLink/PuzzLinkSlashPackGridProvider.py` décode l'URL `slashpack` (couche `number16` : nombres et `?`).
+- `GridPlayers/PuzzLink/PuzzLinkSlashPackPlayer.py` joue la solution en glissant d'un coin à l'autre de chaque case : haut-gauche → bas-droite pour `\`, haut-droite → bas-gauche pour `/`.
+- La route est enregistrée dans `Run/Games/SlashPackConfig.py`.
+
+Exemple :
+
+https://puzz.link/p?slashpack/10/10/h41g1h4h26g7g2g5k6j1h3h4g3k5g5g5i3i2g2g7i4i4i7g1h7k32h1g3g7g6g5h6g6
+
