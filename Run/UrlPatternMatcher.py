@@ -23,6 +23,7 @@ import Run.Games.DoppelblockConfig
 import Run.Games.DosunFuwariConfig
 import Run.Games.DotchiLoopConfig
 import Run.Games.EverySecondTurnConfig
+import Run.Games.EuleroConfig
 import Run.Games.FobidoshiConfig
 import Run.Games.FoseruzuConfig
 import Run.Games.From1ToXConfig
@@ -182,6 +183,7 @@ class UrlPatternMatcher:
         Run.Games.DosunFuwariConfig.register()
         Run.Games.DotchiLoopConfig.register()
         Run.Games.EverySecondTurnConfig.register()
+        Run.Games.EuleroConfig.register()
         Run.Games.FobidoshiConfig.register()
         Run.Games.FoseruzuConfig.register()
         Run.Games.From1ToXConfig.register()

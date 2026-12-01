@@ -10,7 +10,9 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")
 from Run.GameComponentFactory import GameComponentFactory
 from Run.GameRegistry import GameRegistry
 from GridPlayers.Penpa.PenpaLinesweeperPlayer import PenpaLinesweeperPlayer
+from GridPlayers.Penpa.PenpaEuleroPlayer import PenpaEuleroPlayer
 from GridProviders.PlaywrightGridProvider import PlaywrightGridProvider
+from GridProviders.Penpa.PenpaEuleroGridProvider import PenpaEuleroGridProvider
 from GridProviders.Penpa.PenpaLinesweeperGridProvider import PenpaLinesweeperGridProvider
 from GridProviders.Penpa.PenpaMultipleSnakesGridProvider import PenpaMultipleSnakesGridProvider
 from GridProviders.Penpa.PenpaTripodSudokuGridProvider import PenpaTripodSudokuGridProvider
@@ -18,6 +20,7 @@ from GridProviders.PuzzLink.PuzzLinkAyeheyaGridProvider import PuzzLinkAyeheyaGr
 from GridProviders.PuzzLink.PuzzLinkRomaGridProvider import PuzzLinkRomaGridProvider
 from Solvers.Puzzles.MultipleSnakes.MultipleSnakesSolver import MultipleSnakesSolver
 from Solvers.Puzzles.Linesweeper.LinesweeperSolver import LinesweeperSolver
+from Solvers.Puzzles.Eulero.EuleroSolver import EuleroSolver
 from Solvers.Puzzles.Sudoku.TripodSudoku.TripodSudokuSolver import TripodSudokuSolver
 
 
@@ -96,6 +99,13 @@ class GameRegistryRoutingTests(unittest.TestCase):
         self.assertIs(solver, LinesweeperSolver)
         self.assertIs(provider, PenpaLinesweeperGridProvider)
         self.assertIs(player, PenpaLinesweeperPlayer)
+
+    def test_penpa_eulero_url_routes_to_eulero_player(self):
+        solver, provider, player = GameRegistry.get_components_for_url(_penpa_url("Eulero [EULE-1-001P]"))
+
+        self.assertIs(solver, EuleroSolver)
+        self.assertIs(provider, PenpaEuleroGridProvider)
+        self.assertIs(player, PenpaEuleroPlayer)
 
 
 class GameComponentFactoryNormalizationTests(unittest.IsolatedAsyncioTestCase):

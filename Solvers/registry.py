@@ -29,6 +29,7 @@ from Solvers.Puzzles.DosunFuwari.DosunFuwariSolver import DosunFuwariSolver
 from Solvers.Puzzles.DotchiLoop.DotchiLoopSolver import DotchiLoopSolver
 from Solvers.Puzzles.DoubleMinesweeper.DoubleMinesweeperSolver import DoubleMinesweeperSolver
 from Solvers.Puzzles.EverySecondTurn.EverySecondTurnSolver import EverySecondTurnSolver
+from Solvers.Puzzles.Eulero.EuleroSolver import EuleroSolver
 from Solvers.Puzzles.Factorism.FactorismSolver import FactorismSolver
 from Solvers.Puzzles.Fillomino.FillominoSolver import FillominoSolver
 from Solvers.Puzzles.FiveCells.FiveCellsSolver import FiveCellsSolver
@@ -191,6 +192,7 @@ SOLVERS: dict[str, type] = {
     "dotchiloop": DotchiLoopSolver,
     "doubleminesweeper": DoubleMinesweeperSolver,
     "everysecondturn": EverySecondTurnSolver,
+    "eulero": EuleroSolver,
     "factorism": FactorismSolver,
     "fillomino": FillominoSolver,
     "fivecells": FiveCellsSolver,
