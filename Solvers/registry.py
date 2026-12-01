@@ -126,6 +126,7 @@ from Solvers.Puzzles.Shingoki.ShingokiSolver import ShingokiSolver
 from Solvers.Puzzles.Shirokuro.ShirokuroSolver import ShirokuroSolver
 from Solvers.Puzzles.Skyscrapers.SkyscrapersSolver import SkyscrapersSolver
 from Solvers.Puzzles.Slant.SlantSolver import SlantSolver
+from Solvers.Puzzles.SlashPack.SlashPackSolver import SlashPackSolver
 from Solvers.Puzzles.Snake.SnakeSolver import SnakeSolver
 from Solvers.Puzzles.StarBattle.StarBattleSolver import StarBattleSolver
 from Solvers.Puzzles.StarsAndArrows.StarsAndArrowsSolver import StarsAndArrowsSolver
@@ -291,6 +292,7 @@ SOLVERS: dict[str, type] = {
     "shirokuro": ShirokuroSolver,
     "skyscrapers": SkyscrapersSolver,
     "slant": SlantSolver,
+    "slashpack": SlashPackSolver,
     "slitherlink": SlitherlinkSolver,
     "snake": SnakeSolver,
     "starbattle": StarBattleSolver,
