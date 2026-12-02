@@ -5,7 +5,7 @@ from GridPlayers.Penpa.PenpaEuleroPlayer import PenpaEuleroPlayer
 
 
 class PenpaEuleroPlayerTests(TestCase):
-    def test_maps_pairs_to_adjacent_penpa_cells_and_skips_clues(self):
+    def test_maps_complete_pairs_to_each_penpa_cell(self):
         solution: Grid[tuple[str, int]] = Grid([
             [("A", 1), ("B", 2)],
             [("B", 2), ("A", 1)],
@@ -16,12 +16,10 @@ class PenpaEuleroPlayerTests(TestCase):
         ])
 
         self.assertEqual([
-            (0, 1, "1"),
-            (0, 2, "B"),
-            (1, 0, "B"),
-            (1, 1, "2"),
-            (1, 2, "A"),
-            (1, 3, "1"),
+            (0, 0, "A1"),
+            (0, 1, "B2"),
+            (1, 0, "B2"),
+            (1, 1, "A1"),
         ], PenpaEuleroPlayer._get_answer_entries(solution, puzzle_grid))
 
     def test_rejects_solution_that_conflicts_with_a_clue(self):

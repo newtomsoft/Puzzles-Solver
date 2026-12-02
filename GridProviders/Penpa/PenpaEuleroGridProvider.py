@@ -31,12 +31,16 @@ class PenpaEuleroGridProvider(PenpaGridProvider):
         except ValueError as error:
             raise ValueError("Could not read grid dimensions from Penpa+ data") from error
 
-        if penpa_columns <= 0 or rows_number <= 0 or penpa_columns % 2:
-            raise ValueError("Eulero Penpa+ grid dimensions must be positive and have an even width")
-
-        columns_number = penpa_columns // 2
-        if columns_number != rows_number:
+        compact_grid = penpa_columns == rows_number
+        if compact_grid:
+            columns_number = penpa_columns - 1
+            rows_number -= 1
+        elif penpa_columns > 0 and penpa_columns % 2 == 0 and penpa_columns // 2 == rows_number:
+            columns_number = penpa_columns // 2
+        else:
             raise ValueError("Eulero puzzles must have a square grid")
+        if columns_number <= 0 or rows_number <= 0:
+            raise ValueError("Eulero Penpa+ grid dimensions must be positive")
 
         index_width = penpa_columns + 4
         state_line = next((line for line in lines if line.startswith("{zR:")), None)
@@ -56,15 +60,30 @@ class PenpaEuleroGridProvider(PenpaGridProvider):
                 raise ValueError("Could not read a clue from Penpa+ data") from error
 
             row = penpa_row - 2
-            column = (penpa_column - 2) // 2
-            if not (0 <= row < rows_number and 0 <= penpa_column - 2 < penpa_columns):
+            cell_column = penpa_column - 2
+            if compact_grid:
+                column = cell_column
+                is_inside_grid = 0 <= cell_column < columns_number
+            else:
+                column = cell_column // 2
+                is_inside_grid = 0 <= cell_column < penpa_columns
+            if not (0 <= row < rows_number and is_inside_grid and 0 <= column < columns_number):
                 raise ValueError("An Eulero clue is outside the puzzle grid")
 
-            if not isinstance(symbol, str) or len(symbol) != 1:
-                raise ValueError("Eulero clues must contain a single letter or digit")
+            if not isinstance(symbol, str) or len(symbol) not in (1, 2):
+                raise ValueError("Eulero clues must contain a letter, a digit, or a letter-digit pair")
 
             letter, digit = grid_matrix[row][column]
-            if "A" <= symbol <= chr(ord("A") + rows_number - 1):
+            if len(symbol) == 2:
+                pair_letter, pair_digit = symbol
+                if not ("A" <= pair_letter <= chr(ord("A") + rows_number - 1)):
+                    raise ValueError("Eulero clues must use letters and digits matching the grid size")
+                if not (pair_digit.isdigit() and 1 <= int(pair_digit) <= rows_number):
+                    raise ValueError("Eulero clues must use letters and digits matching the grid size")
+                if letter is not None or digit is not None:
+                    raise ValueError("A cell contains more than one Eulero clue for a component")
+                grid_matrix[row][column] = (pair_letter, int(pair_digit))
+            elif "A" <= symbol <= chr(ord("A") + rows_number - 1):
                 if letter is not None:
                     raise ValueError("A cell contains more than one Eulero letter clue")
                 grid_matrix[row][column] = (symbol, digit)

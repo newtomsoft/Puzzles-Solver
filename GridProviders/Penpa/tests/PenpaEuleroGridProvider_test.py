@@ -29,6 +29,20 @@ def _build_url(data):
 
 
 class PenpaEuleroGridProviderTests(TestCase):
+    def test_decodes_letter_digit_pairs_from_a_single_penpa_cell(self):
+        state = (
+            '{zR:{z_:[]},zU:{z_:[]},z8:{z_:[]},zS:{},'
+            'zN:{"18":["A",1,"1"],"19":["2",1,"1"],"27":["B1",1,"1"]},'
+            'z1:{},zY:{},zF:{},z2:{}}'
+        )
+        data = "\n".join(("square,4,4,38,0,1,1,190,190,27,27,0,0,0,0,Title: Eulero", state))
+
+        self.assertEqual(Grid([
+            [("A", None), (None, 2), (None, None)],
+            [(None, None), ("B", 1), (None, None)],
+            [(None, None), (None, None), (None, None)],
+        ]), PenpaEuleroGridProvider.get_grid_from_data(data))
+
     def test_decodes_eulero_letters_and_digits_from_penpa_coordinates(self):
         grid = PenpaEuleroGridProvider.get_grid_from_data(_build_data())
 
