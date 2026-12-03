@@ -10,6 +10,7 @@ import Run.Games.BimaruConfig
 import Run.Games.BinairoConfig
 import Run.Games.BinairoPlusConfig
 import Run.Games.BorderBlockConfig
+import Run.Games.BricksConfig
 import Run.Games.BuraitoraitoConfig
 import Run.Games.ChoconaConfig
 import Run.Games.CloudsConfig
@@ -171,6 +172,7 @@ class UrlPatternMatcher:
         Run.Games.BinairoPlusConfig.register()
         Run.Games.BinairoConfig.register()
         Run.Games.BorderBlockConfig.register()
+        Run.Games.BricksConfig.register()
         Run.Games.BuraitoraitoConfig.register()
         Run.Games.ChoconaConfig.register()
         Run.Games.CloudsConfig.register()

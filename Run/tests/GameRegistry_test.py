@@ -17,10 +17,13 @@ from GridProviders.Penpa.PenpaLinesweeperGridProvider import PenpaLinesweeperGri
 from GridProviders.Penpa.PenpaMultipleSnakesGridProvider import PenpaMultipleSnakesGridProvider
 from GridProviders.Penpa.PenpaTripodSudokuGridProvider import PenpaTripodSudokuGridProvider
 from GridProviders.PuzzLink.PuzzLinkAyeheyaGridProvider import PuzzLinkAyeheyaGridProvider
+from GridProviders.Penpa.PenpaBricksGridProvider import PenpaBricksGridProvider
 from GridProviders.PuzzLink.PuzzLinkRomaGridProvider import PuzzLinkRomaGridProvider
 from GridProviders.PuzzLink.PuzzLinkSlashPackGridProvider import PuzzLinkSlashPackGridProvider
 from GridPlayers.PuzzLink.PuzzLinkSlashPackPlayer import PuzzLinkSlashPackPlayer
+from GridPlayers.Penpa.PenpaBricksPlayer import PenpaBricksPlayer
 from Solvers.Puzzles.MultipleSnakes.MultipleSnakesSolver import MultipleSnakesSolver
+from Solvers.Puzzles.Bricks.BricksSolver import BricksSolver
 from Solvers.Puzzles.SlashPack.SlashPackSolver import SlashPackSolver
 from Solvers.Puzzles.Linesweeper.LinesweeperSolver import LinesweeperSolver
 from Solvers.Puzzles.Eulero.EuleroSolver import EuleroSolver
@@ -92,6 +95,13 @@ class GameRegistryRoutingTests(unittest.TestCase):
         self.assertIs(solver, SlashPackSolver)
         self.assertIs(provider, PuzzLinkSlashPackGridProvider)
         self.assertIs(player, PuzzLinkSlashPackPlayer)
+
+    def test_penpa_bricks_url_routes_to_bricks_solver(self):
+        solver, provider, player = GameRegistry.get_components_for_url(_penpa_url("Bricks [BRIC-2-012P]"))
+
+        self.assertIs(solver, BricksSolver)
+        self.assertIs(provider, PenpaBricksGridProvider)
+        self.assertIs(player, PenpaBricksPlayer)
 
     def test_penpa_tripod_sudoku_url_routes_to_tripod_sudoku(self):
         solver, provider, _ = GameRegistry.get_components_for_url(_penpa_url("Tripod Sudoku [TSUD-3-013P]"))

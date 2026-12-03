@@ -12,6 +12,7 @@ from Solvers.Puzzles.Bimaru.BimaruSolver import BimaruSolver
 from Solvers.Puzzles.Binairo.BinairoSolver import BinairoSolver
 from Solvers.Puzzles.BinairoPlus.BinairoPlusSolver import BinairoPlusSolver
 from Solvers.Puzzles.BorderBlock.BorderBlockSolver import BorderBlockSolver
+from Solvers.Puzzles.Bricks.BricksSolver import BricksSolver
 from Solvers.Puzzles.Buraitoraito.BuraitoraitoSolver import BuraitoraitoSolver
 from Solvers.Puzzles.Chocona.ChoconaSolver import ChoconaSolver
 from Solvers.Puzzles.CirclesAndSquares.CirclesAndSquaresSolver import CirclesAndSquaresSolver
@@ -176,6 +177,7 @@ SOLVERS: dict[str, type] = {
     "binairo": BinairoSolver,
     "binairoplus": BinairoPlusSolver,
     "borderblock": BorderBlockSolver,
+    "bricks": BricksSolver,
     "buraitoraito": BuraitoraitoSolver,
     "chocona": ChoconaSolver,
     "circlesandsquares": CirclesAndSquaresSolver,
