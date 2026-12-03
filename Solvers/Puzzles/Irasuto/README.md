@@ -10,6 +10,8 @@ Un nombre dans une cellule blanche représente le nombre de cellules blanches vi
 
 Un nombre dans une cellule noire représente le nombre de cellules noires vides visibles depuis cette cellule.
 
+La valeur `?` représente un indice présent mais de valeur inconnue : le solveur détermine cette valeur, qui doit être strictement positive. Les paramètres `min_black_cells` et `max_black_cells` permettent de borner le nombre de cases noires de la solution.
+
 Puzzle Irasuto
 
 Solutions Irasuto

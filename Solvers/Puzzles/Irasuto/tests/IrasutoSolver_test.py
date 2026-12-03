@@ -214,6 +214,49 @@ class IrasutoSolverTests(unittest.TestCase):
         other_solution = solver.get_other_solution()
         self.assertEqual(Grid.empty(), other_solution)
 
+    def test_unknown_clue_is_positive(self):
+        clues_grid = Grid([
+            ['?', _, _],
+            [_,  _, _],
+            [_,  _, 0]
+        ])
+        colors_grid = Grid([
+            [b, w, w],
+            [w, w, w],
+            [w, w, w]
+        ])
+
+        solver = IrasutoSolver(clues_grid, colors_grid, min_black_cells=2)
+        solution = solver.get_solution()
+
+        self.assertEqual(b, solution.value(0, 0))
+        self.assertGreaterEqual(
+            sum(1 for r in range(3) for c in range(3) if solution.value(r, c) == b),
+            2,
+        )
+
+    def test_unknown_clue_matches_fixed_clue_value(self):
+        known_clues = Grid([
+            [3, _, _],
+            [_, 4, _],
+            [2, _, _]
+        ])
+        unknown_clues = Grid([
+            ['?', _, _],
+            [_,  4, _],
+            [2,  _, _]
+        ])
+        colors_grid = Grid([
+            [w, w, w],
+            [w, w, w],
+            [w, w, w]
+        ])
+
+        known_solution = IrasutoSolver(known_clues, colors_grid).get_solution()
+        unknown_solution = IrasutoSolver(unknown_clues, colors_grid).get_solution()
+
+        self.assertEqual(known_solution, unknown_solution)
+
 
 if __name__ == '__main__':
     unittest.main()

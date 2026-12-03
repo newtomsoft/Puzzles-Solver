@@ -5,15 +5,23 @@ from Solvers.Puzzles.GameSolver import GameSolver
 
 class IrasutoSolver(GameSolver):
     cell_empty = None
+    cell_unknown = '?'
     white = 'w'
     black = 'b'
 
-    def __init__(self, grid: Grid, initial_colors: Grid = None):
+    def __init__(self, grid: Grid, initial_colors: Grid = None, min_black_cells: int = 0, max_black_cells: int | None = None):
         super().__init__()
         self._grid = grid
         self._initial_colors = initial_colors
         self._rows = grid.rows_number
         self._cols = grid.columns_number
+        for name, value in (('min_black_cells', min_black_cells), ('max_black_cells', max_black_cells)):
+            if value is not None and (not isinstance(value, int) or isinstance(value, bool) or value < 0):
+                raise ValueError(f'{name} must be a non-negative integer or None')
+        self._min_black_cells = min_black_cells
+        self._max_black_cells = max_black_cells
+        if max_black_cells is not None and min_black_cells > max_black_cells:
+            raise ValueError('min_black_cells cannot exceed max_black_cells')
         self._model = cp_model.CpModel()
         self._color_vars = {}
 
@@ -58,6 +66,13 @@ class IrasutoSolver(GameSolver):
                     elif initial_color == self.white:
                         self._model.add(self._color_vars[(r, c)] == False)
 
+        if self._min_black_cells or self._max_black_cells is not None:
+            black_count = sum(self._color_vars.values())
+            if self._min_black_cells:
+                self._model.add(black_count >= self._min_black_cells)
+            if self._max_black_cells is not None:
+                self._model.add(black_count <= self._max_black_cells)
+
         self._add_visibility_constraints()
 
     def _add_visibility_constraints(self):
@@ -101,7 +116,10 @@ class IrasutoSolver(GameSolver):
                 self._model.add(count_in_dir == sum(visible_vars))
                 dir_counts.append(count_in_dir)
             
-        self._model.add(sum(dir_counts) == clue)
+        if clue == self.cell_unknown:
+            self._model.add(sum(dir_counts) >= 1)
+        else:
+            self._model.add(sum(dir_counts) == clue)
 
     def _build_solution_grid(self) -> Grid:
         solution_data = [[None for _ in range(self._cols)] for _ in range(self._rows)]
