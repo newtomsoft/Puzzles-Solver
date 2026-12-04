@@ -23,6 +23,8 @@ class NorinoriSolver(GameSolver):
 
         if len(self._regions) == 0:
             raise ValueError("The grid must have at least one region")
+        if any(len(region) == 1 for region in self._regions.values()):
+            raise ValueError("Each region must have at least two cells")
 
         self._model = None
         self._grid_vars = None

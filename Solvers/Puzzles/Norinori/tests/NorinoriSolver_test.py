@@ -6,7 +6,7 @@ from Solvers.Puzzles.Norinori.NorinoriSolver import NorinoriSolver
 
 
 class NorinoriSolverTests(TestCase):
-    def test_solution_none_because_2_by_region(self):
+    def test_single_cell_region_raises(self):
         grid = Grid([
             [0, 0, 1, 0, 0, 0],
             [0, 0, 0, 0, 0, 0],
@@ -15,9 +15,8 @@ class NorinoriSolverTests(TestCase):
             [0, 0, 0, 0, 0, 0],
             [0, 0, 0, 0, 0, 0],
         ])
-        game_solver = NorinoriSolver(grid)
-        solution = game_solver.get_solution()
-        self.assertEqual(Grid.empty(), solution)
+        with self.assertRaisesRegex(ValueError, "at least two cells"):
+            NorinoriSolver(grid)
 
     def test_solution_none_because_1_isolated(self):
         grid = Grid([
