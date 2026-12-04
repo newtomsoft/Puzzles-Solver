@@ -11,9 +11,11 @@ from Run.GameComponentFactory import GameComponentFactory
 from Run.GameRegistry import GameRegistry
 from GridPlayers.Penpa.PenpaLinesweeperPlayer import PenpaLinesweeperPlayer
 from GridPlayers.Penpa.PenpaEuleroPlayer import PenpaEuleroPlayer
+from GridPlayers.Penpa.PenpaNumberChainPlayer import PenpaNumberChainPlayer
 from GridProviders.PlaywrightGridProvider import PlaywrightGridProvider
 from GridProviders.Penpa.PenpaEuleroGridProvider import PenpaEuleroGridProvider
 from GridProviders.Penpa.PenpaLinesweeperGridProvider import PenpaLinesweeperGridProvider
+from GridProviders.Penpa.PenpaNumberChainGridProvider import PenpaNumberChainGridProvider
 from GridProviders.Penpa.PenpaMultipleSnakesGridProvider import PenpaMultipleSnakesGridProvider
 from GridProviders.Penpa.PenpaTripodSudokuGridProvider import PenpaTripodSudokuGridProvider
 from GridProviders.PuzzLink.PuzzLinkAyeheyaGridProvider import PuzzLinkAyeheyaGridProvider
@@ -27,6 +29,7 @@ from Solvers.Puzzles.Bricks.BricksSolver import BricksSolver
 from Solvers.Puzzles.SlashPack.SlashPackSolver import SlashPackSolver
 from Solvers.Puzzles.Linesweeper.LinesweeperSolver import LinesweeperSolver
 from Solvers.Puzzles.Eulero.EuleroSolver import EuleroSolver
+from Solvers.Puzzles.NumberChain.NumberChainSolver import NumberChainSolver
 from Solvers.Puzzles.Sudoku.TripodSudoku.TripodSudokuSolver import TripodSudokuSolver
 
 
@@ -128,6 +131,13 @@ class GameRegistryRoutingTests(unittest.TestCase):
         self.assertIs(solver, EuleroSolver)
         self.assertIs(provider, PenpaEuleroGridProvider)
         self.assertIs(player, PenpaEuleroPlayer)
+
+    def test_penpa_number_chain_url_routes_to_number_chain(self):
+        solver, provider, player = GameRegistry.get_components_for_url(_penpa_url("Number Chain [NCHN-2-012P]"))
+
+        self.assertIs(solver, NumberChainSolver)
+        self.assertIs(provider, PenpaNumberChainGridProvider)
+        self.assertIs(player, PenpaNumberChainPlayer)
 
 
 class GameComponentFactoryNormalizationTests(unittest.IsolatedAsyncioTestCase):
