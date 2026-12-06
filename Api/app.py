@@ -74,6 +74,15 @@ def solve_puzzle():
     if not data or 'url' not in data:
         return jsonify({"error": "Missing 'url' in request body"}), 400
 
+    solution_limit = data.get('solutionLimit')
+    if 'solutionLimit' in data and (
+            isinstance(solution_limit, bool) or not isinstance(solution_limit, int) or solution_limit not in (1, 2)):
+        return jsonify({"error": "'solutionLimit' must be 1 or 2"}), 400
+
+    include_stats = data.get('includeStats', False)
+    if not isinstance(include_stats, bool):
+        return jsonify({"error": "'includeStats' must be a boolean"}), 400
+
     url = data['url']
     grid_matrix = data.get('grid')
     raw_data = data.get('data')
@@ -122,17 +131,49 @@ def solve_puzzle():
         # At this point game_data should be populated either from HTML or Grid
         solver_class = GameRegistry.get_components_for_url(url)[0]
         solver = GameComponentFactory.create_solver(solver_class, game_data)
+        if include_stats and hasattr(solver, 'configure_for_difficulty_analysis'):
+            solver.configure_for_difficulty_analysis()
         solution = solver.get_solution()
+        solver_stats = solver.get_stats() if include_stats and hasattr(solver, 'get_stats') else None
+
         if solution is None:
-             return jsonify({"status": "no_solution"}), 200
+            response = {"status": "no_solution"}
+            if solution_limit is not None:
+                response["solutionCountCapped"] = 0
+            if include_stats:
+                if solver_stats is None:
+                    return jsonify({"error": "Solver statistics are unavailable"}), 500
+                response["solverStats"] = {"numBranches": solver_stats["num_branches"]}
+            return jsonify(response), 200
 
         if hasattr(solution, 'is_empty') and solution.is_empty():
-            return jsonify({"status": "no_solution"}), 200
+            response = {"status": "no_solution"}
+            if solution_limit is not None:
+                response["solutionCountCapped"] = 0
+            if include_stats:
+                if solver_stats is None:
+                    return jsonify({"error": "Solver statistics are unavailable"}), 500
+                response["solverStats"] = {"numBranches": solver_stats["num_branches"]}
+            return jsonify(response), 200
 
-        return jsonify({
+        solution_count_capped = 1
+        if solution_limit == 2:
+            other_solution = solver.get_other_solution()
+            if other_solution is not None and not (hasattr(other_solution, 'is_empty') and other_solution.is_empty()):
+                solution_count_capped = 2
+
+        response = {
             "status": "solved",
             "solution": serialize_solution(solution)
-        })
+        }
+        if solution_limit is not None:
+            response["solutionCountCapped"] = min(solution_count_capped, solution_limit)
+        if include_stats:
+            if solver_stats is None:
+                return jsonify({"error": "Solver statistics are unavailable"}), 500
+            response["solverStats"] = {"numBranches": solver_stats["num_branches"]}
+
+        return jsonify(response)
 
     except Exception as e:
         print(f"Error solving puzzle: {e}")
