@@ -1,11 +1,9 @@
-from collections import defaultdict
-
 from ortools.sat.python import cp_model
 
 from Solvers.Board.Grid import Grid
 from Solvers.Board.GridMask import resolve_outside
-from Solvers.Board.Position import Position
 from Solvers.Puzzles.GameSolver import GameSolver
+from Solvers.Puzzles.Norinori.NorinoriEdges import adjacent_edge_pairs, build_edges
 
 
 class NorinoriEdgeSolver(GameSolver):
@@ -39,9 +37,8 @@ class NorinoriEdgeSolver(GameSolver):
 
         self._regions = {key: frozenset(position for position in region if (position.r, position.c) not in self._outside) for key, region in regions.items()}
 
-        self._edges: list[tuple[Position, Position]] = []
-        self._edges_by_cell: dict[tuple[int, int], list[int]] = defaultdict(list)
-        self._build_edges()
+        self._edges, self._edges_by_cell = build_edges(self.rows_number, self.columns_number, self._outside)
+        self._adjacent_pairs = adjacent_edge_pairs(self._edges, self._edges_by_cell, self.rows_number, self.columns_number, self._outside)
 
         self._model = None
         self._edge_vars = None
@@ -107,22 +104,6 @@ class NorinoriEdgeSolver(GameSolver):
             return False
         return None
 
-    def _build_edges(self) -> None:
-        for r in range(self.rows_number):
-            for c in range(self.columns_number):
-                if (r, c) in self._outside:
-                    continue
-                for neighbor in (Position(r, c + 1), Position(r + 1, c)):
-                    if neighbor not in self._grid or (neighbor.r, neighbor.c) in self._outside:
-                        continue
-                    self._add_edge(Position(r, c), neighbor)
-
-    def _add_edge(self, first: Position, second: Position) -> None:
-        index = len(self._edges)
-        self._edges.append((first, second))
-        self._edges_by_cell[(first.r, first.c)].append(index)
-        self._edges_by_cell[(second.r, second.c)].append(index)
-
     def _create_model(self, hint: Grid | None = None) -> tuple[cp_model.CpModel, list]:
         model = cp_model.CpModel()
         edge_vars = [model.new_bool_var(f"edge_{first.r}_{first.c}_{second.r}_{second.c}") for first, second in self._edges]
@@ -136,30 +117,13 @@ class NorinoriEdgeSolver(GameSolver):
                 continue
             model.add(sum(edge_vars[index] for position in region for index in self._edges_by_cell[(position.r, position.c)]) == 2)
 
-        for first_index, second_index in self._adjacent_edge_pairs():
+        for first_index, second_index in self._adjacent_pairs:
             model.add(edge_vars[first_index] + edge_vars[second_index] <= 1)
 
         if hint is not None:
             self._add_hint(model, edge_vars, hint)
 
         return model, edge_vars
-
-    def _adjacent_edge_pairs(self) -> set[tuple[int, int]]:
-        pairs: set[tuple[int, int]] = set()
-        for (r, c), edge_indexes in self._edges_by_cell.items():
-            for neighbor in Position(r, c).neighbors():
-                if neighbor not in self._grid or (neighbor.r, neighbor.c) in self._outside:
-                    continue
-                for edge_index in edge_indexes:
-                    for other_index in self._edges_by_cell[(neighbor.r, neighbor.c)]:
-                        if edge_index >= other_index:
-                            continue
-                        first = self._edges[edge_index]
-                        second = self._edges[other_index]
-                        if first[0] in second or first[1] in second:
-                            continue
-                        pairs.add((edge_index, other_index))
-        return pairs
 
     def _add_hint(self, model: cp_model.CpModel, edge_vars: list, hint: Grid) -> None:
         for edge_var, (first, second) in zip(edge_vars, self._edges):
