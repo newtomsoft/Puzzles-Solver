@@ -5,15 +5,14 @@ from Solvers.Puzzles.GameSolver import GameSolver
 
 
 class BricksSolver(GameSolver):
-    def __init__(self, numbers_grid: Grid, regions_grid: Grid):
+    def __init__(self, numbers_grid: Grid):
         super().__init__()
         if numbers_grid.rows_number != numbers_grid.columns_number:
             raise ValueError("The grid must be square")
-        if (numbers_grid.rows_number, numbers_grid.columns_number) != (regions_grid.rows_number, regions_grid.columns_number):
-            raise ValueError("The number and region grids must have the same dimensions")
+        if numbers_grid.rows_number % 2 == 0:
+            raise ValueError("The grid size must be odd")
 
         self._numbers_grid = numbers_grid
-        self._regions = regions_grid.get_regions()
         self.size = numbers_grid.rows_number
         self._model = cp_model.CpModel()
         self._grid_vars = Grid([
@@ -71,15 +70,10 @@ class BricksSolver(GameSolver):
             for c in range(self.size):
                 self._model.add_modulo_equality(self._parity_vars[r, c], self._grid_vars[r, c], 2)
 
-        for region in self._regions.values():
-            if len(region) == 1:
-                continue
-            if len(region) != 2:
-                raise ValueError("Each brick must contain exactly two cells")
-            first, second = region
-            if abs(first.r - second.r) + abs(first.c - second.c) != 1:
-                raise ValueError("Each brick must consist of two orthogonally adjacent cells")
-            self._model.add(self._parity_vars[first] != self._parity_vars[second])
+        for r in range(self.size):
+            first_column = (r + 1) % 2
+            for c in range(first_column, self.size - 1, 2):
+                self._model.add(self._parity_vars[r, c] != self._parity_vars[r, c + 1])
 
     def _compute_solution(self) -> Grid:
         status = self._solver.solve(self._model)

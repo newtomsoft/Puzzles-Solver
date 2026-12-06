@@ -12,7 +12,7 @@ class PenpaBricksPlayer(PlaywrightPlayer):
         video, rectangle = await self._get_data_video_viewport(page)
         await page.wait_for_selector("#canvas")
 
-        puzzle_grid, _ = PenpaBricksGridProvider.get_grid_from_url(page.url)
+        puzzle_grid = PenpaBricksGridProvider.get_grid_from_url(page.url)
         answer_entries = self._get_answer_entries(solution, puzzle_grid)
         index_width = solution.columns_number + 4
         answer_data = [

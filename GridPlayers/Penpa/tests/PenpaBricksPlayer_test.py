@@ -30,7 +30,7 @@ class PenpaBricksPlayerTests(IsolatedAsyncioTestCase):
             patch.object(PlaywrightPlayer, "close", new_callable=AsyncMock),
             patch(
                 "GridPlayers.Penpa.PenpaBricksPlayer.PenpaBricksGridProvider.get_grid_from_url",
-                return_value=(puzzle_grid, Grid([[0, 0], [1, 1]])),
+                return_value=puzzle_grid,
             ),
         ):
             status = await player.play(solution)
