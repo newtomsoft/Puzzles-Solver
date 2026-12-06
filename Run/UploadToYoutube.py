@@ -38,7 +38,7 @@ def check_dependencies():
     if not HAS_GOOGLE_LIBS:
         print("Erreur : Les bibliothèques Google API sont manquantes.")
         print("Veuillez installer les dépendances suivantes :")
-        print("pip install google-api-python-client google-auth-oauthlib google-auth-httplib2")
+        print("uv sync --extra youtube")
         return False
     print("Dépendances OK.")
     return True
