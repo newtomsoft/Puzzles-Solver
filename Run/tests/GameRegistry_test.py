@@ -19,12 +19,15 @@ from GridProviders.Penpa.PenpaNumberChainGridProvider import PenpaNumberChainGri
 from GridProviders.Penpa.PenpaMultipleSnakesGridProvider import PenpaMultipleSnakesGridProvider
 from GridProviders.Penpa.PenpaTripodSudokuGridProvider import PenpaTripodSudokuGridProvider
 from GridProviders.PuzzLink.PuzzLinkAyeheyaGridProvider import PuzzLinkAyeheyaGridProvider
+from GridProviders.PuzzLink.PuzzLinkHitoriGridProvider import PuzzLinkHitoriGridProvider
 from GridProviders.Penpa.PenpaBricksGridProvider import PenpaBricksGridProvider
 from GridProviders.PuzzLink.PuzzLinkRomaGridProvider import PuzzLinkRomaGridProvider
 from GridProviders.PuzzLink.PuzzLinkSlashPackGridProvider import PuzzLinkSlashPackGridProvider
 from GridPlayers.PuzzLink.PuzzLinkSlashPackPlayer import PuzzLinkSlashPackPlayer
+from GridPlayers.PuzzLink.PuzzLinkHitoriPlayer import PuzzLinkHitoriPlayer
 from GridPlayers.Penpa.PenpaBricksPlayer import PenpaBricksPlayer
 from Solvers.Puzzles.MultipleSnakes.MultipleSnakesSolver import MultipleSnakesSolver
+from Solvers.Puzzles.Hitori.HitoriSolver import HitoriSolver
 from Solvers.Puzzles.Bricks.BricksSolver import BricksSolver
 from Solvers.Puzzles.SlashPack.SlashPackSolver import SlashPackSolver
 from Solvers.Puzzles.Linesweeper.LinesweeperSolver import LinesweeperSolver
@@ -89,6 +92,15 @@ class GameRegistryRoutingTests(unittest.TestCase):
             'http://pzv.jp/p.html?ayeheya/11/11/j7j1j1h1hi0i0i0i0papap0v003o03vvs000003vu000g3q3g3j'
         )
         self.assertIs(provider, PuzzLinkAyeheyaGridProvider)
+
+    def test_puzzlink_hitori_url_routes_to_hitori_provider_and_player(self):
+        solver, provider, player = GameRegistry.get_components_for_url(
+            'https://puzz.link/p?hitori/10/10/37a76743717324513586a243a6417529397116a193916865773919275a4a9265488782a698a24a94658494a61a987a172469'
+        )
+
+        self.assertIs(solver, HitoriSolver)
+        self.assertIs(provider, PuzzLinkHitoriGridProvider)
+        self.assertIs(player, PuzzLinkHitoriPlayer)
 
     def test_puzzlink_slashpack_url_routes_to_slashpack(self):
         solver, provider, player = GameRegistry.get_components_for_url(
